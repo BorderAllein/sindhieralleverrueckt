@@ -1,6 +1,7 @@
 # Oeffentliche Inhalte sind fuer Suche und KI-Suche erreichbar. Bewerbungsdaten liegen nicht auf dieser Domain.
-# Suchcrawler (Suche/Zitat): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot
-# Trainingscrawler/Tokens: GPTBot, Google-Extended, ClaudeBot, CCBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)
+# Suche/Zitat (laut offizieller Doku, Stand 12.12.2026): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot
+# Nutzerausgeloeste Abrufe: ChatGPT-User, Perplexity-User, Claude-User
+# Training/Kontroll-Token: GPTBot, Google-Extended, ClaudeBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)
 User-agent: *
 Allow: /
 

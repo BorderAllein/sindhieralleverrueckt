@@ -372,7 +372,7 @@ write('404.html', layout({ title: 'Seite nicht gefunden | Sind hier alle verrüc
 // ---------- Technik
 const urls = ['/', '/folgen/', '/ueber/', '/gast-werden/', '/kontakt/', '/impressum/', '/datenschutz/'].concat(episodes.map((e) => `/folgen/${e.slug}/`));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${BUILD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-write('robots.txt', `# Oeffentliche Inhalte sind fuer Suche und KI-Suche erreichbar. Bewerbungsdaten liegen nicht auf dieser Domain.\n# Suchcrawler (Suche/Zitat): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot\n# Trainingscrawler/Tokens: GPTBot, Google-Extended, ClaudeBot, CCBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `# Oeffentliche Inhalte sind fuer Suche und KI-Suche erreichbar. Bewerbungsdaten liegen nicht auf dieser Domain.\n# Suche/Zitat (laut offizieller Doku, Stand 12.12.2026): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot\n# Nutzerausgeloeste Abrufe: ChatGPT-User, Perplexity-User, Claude-User\n# Training/Kontroll-Token: GPTBot, Google-Extended, ClaudeBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('CNAME', 'sindhieralleverrueckt.de\n');
 write('favicon.svg', FAV);
 write('.nojekyll', '');
