@@ -61,7 +61,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(20,19,17,.92);backdr
 .logo .qm{font-size:1.7rem}.logo span{display:block;line-height:.98}
 nav.main ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
 nav.main a{text-decoration:none;font-weight:500;font-size:.98rem;padding:.4rem 0;border-bottom:2px solid transparent;color:var(--chalk)}
-nav.main a:hover,nav.main a[aria-current]{border-color:var(--yel)}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--mag)}
 .cta-top{display:none}
 details.burger{display:none}
 @media(max-width:860px){nav.main{display:none}details.burger{display:block;position:relative}
@@ -175,8 +175,9 @@ input:focus,textarea:focus{outline:3px solid var(--yel);outline-offset:2px;borde
 .sources li:before{content:counter(s);position:absolute;left:0;top:.9rem;font:700 1.1rem Oswald;color:var(--yel)}
 /* Footer */
 footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 2rem;margin-top:0}
+.btn.magb{background:var(--mag);border-color:var(--mag);color:var(--ink)}.btn.magb:hover{background:var(--chalk);border-color:var(--chalk)}
 .fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2rem}
-.fcols h3{font:600 .8rem/1 Inter;letter-spacing:.16em;color:var(--yel);margin-bottom:1rem;text-transform:uppercase}
+.fcols h3{font:600 .8rem/1 Inter;letter-spacing:.16em;color:var(--mag);margin-bottom:1rem;text-transform:uppercase}
 .fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:0}.fcols a{display:inline-block;padding:.35rem 0;text-decoration:none;color:#d6d1c5}.fcols a:hover{color:var(--yel);text-decoration:underline}
 .fine{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 @media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
@@ -296,7 +297,7 @@ for (const e of episodes) {
 // ---------- Über
 write('ueber/index.html', layout({
   title: 'Über Sven | Sind hier alle verrückt?', desc: 'Sven über seine Perspektive, Border Allein und warum er Politik, Gesellschaft und persönliche Fragen zusammen denkt.', url: '/ueber/', cur: '/ueber/',
-  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Über Sven</p><h1>Ich sage, wie ich es sehe.</h1></div></div>
+  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Über Sven</p><h1>Ich sage, wie <span class="mg">ich</span> es sehe.</h1></div></div>
 <section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448"></div><div class="prose">
 <p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen. Und wo wir anfangen können, sie zu hinterfragen.</p>
 <h2>Meine Haltung</h2><p>Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich: Wer widerspricht, bekommt Raum. Aussagen über andere, Zahlen und Tatsachen müssen belastbar sein und stehen mit Quellen unter jeder Folge. Erlebtes und Meinung kennzeichne ich als solche.</p>
@@ -320,7 +321,7 @@ write('gast-werden/index.html', layout({
 <div class="fld full"><div class="chk"><input id="f-dsgvo" name="consent" type="checkbox" required><label for="f-dsgvo" style="font-weight:400;margin:0">Ich habe die <a class="txtlink" style="padding:.3rem 0" href="/datenschutz/#bewerbung" target="_blank">Hinweise zur Verarbeitung meiner Bewerbung</a> gelesen und bin einverstanden. <span class="req" aria-hidden="true">*</span></label></div><div class="msg" id="m-consent" role="alert">Bitte stimme der Verarbeitung Deiner Bewerbung zu.</div></div>
 </div>
 <p class="note" style="margin-top:1.6rem">Bitte lass sensible persönliche Angaben (zum Beispiel Gesundheitsdaten oder Diagnosen) und Daten Dritter weg. Das Gespräch klären wir später gemeinsam.</p>
-<p style="margin:1.4rem 0 0"><button class="btn" id="send" type="submit">Bewerbung senden</button></p>
+<p style="margin:1.4rem 0 0"><button class="btn magb" id="send" type="submit">Bewerbung senden</button></p>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <noscript><p class="note">Für das Formular wird JavaScript benötigt. Alternativ schreib an <a href="mailto:info@cogether.de?subject=Gastbewerbung%20Sind%20hier%20alle%20verr%C3%BCckt%3F">info@cogether.de</a>.</p></noscript>
 </form></div>
