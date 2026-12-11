@@ -218,7 +218,7 @@ function layout({ title, desc, url, body, cur, ogImage, ld, noindex }) {
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${noindex?'':`<link rel="canonical" href="${canon}">`}${noindex ? '<meta name="robots" content="noindex">' : ''}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#141311">
+${url === '/' ? '<meta name="msvalidate.01" content="118642E522EEAD3DF19BCEB36450DF2E" />' : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#141311">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sind hier alle verrückt?"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${img}"><meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
