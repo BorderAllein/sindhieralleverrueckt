@@ -1,0 +1,23 @@
+name: Portal neu erzeugen
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [neue-folge]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: BUILD_DATE=$(TZ=Europe/Berlin date +%F) node gen.cjs
+      - run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "sv01-bot"; git config user.email "info@cogether.de"
+            git add -A; git commit -m "Portal neu erzeugt $(date -u +%F)"; git push
+            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+          fi
+        env: { GH_TOKEN: "${{ github.token }}" }
