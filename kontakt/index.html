@@ -46,9 +46,9 @@ details.burger li a:hover{background:var(--card2)}}
 .tl:hover{color:var(--yel)}
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:stretch;min-height:min(78vh,760px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(78vh,760px)}
 .hero-copy{padding:clamp(2.5rem,6vw,5rem) clamp(0rem,3vw,2.5rem) clamp(2.5rem,6vw,4.5rem) 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
-.wm{font-size:clamp(3.6rem,10.4vw,9.4rem);line-height:.9;margin:0 0 1.6rem}
+.wm{font-size:clamp(3.6rem,8.4vw,7.6rem);line-height:.9;margin:0 0 1.6rem}
 .wm .l1{display:block;font-size:.585em;letter-spacing:.02em;color:var(--chalk)}
 .wm .l2{display:block;color:var(--chalk);padding-top:.22em}
 .wm .l2 .q{color:var(--yel)}
@@ -56,19 +56,12 @@ details.burger li a:hover{background:var(--card2)}}
 .lead:after{content:"";display:block;width:3.2rem;height:4px;background:var(--yel);margin-top:1rem}
 .hero-copy p.txt{max-width:38rem;font-size:1.1rem;color:#e4dfd3;margin:0 0 2rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;align-items:center}
-.hero-art{position:relative;min-height:420px}
-.hero-art .shot{position:absolute;inset:0 -2.5rem 0 0;overflow:hidden}
-.hero-art .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08)}
-.hero-art .shot:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(20,19,17,.55) 22%,rgba(20,19,17,0) 52%),linear-gradient(0deg,var(--ink) 0%,rgba(20,19,17,0) 22%)}
-.hero-art .ghost-q{position:absolute;right:2%;top:3%;z-index:2;font:700 clamp(7rem,12vw,11rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px var(--yel);pointer-events:none}
-.hero-art .ghost-q.b{transform:translate(-16px,14px);opacity:.5}.hero-art .ghost-q.c{transform:translate(-32px,28px);opacity:.25}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:flex-end;padding:1.5rem 0}
+.hero-art img{width:100%;max-width:640px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%),linear-gradient(180deg,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%),linear-gradient(180deg,transparent 0,#000 6%);mask-composite:intersect;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}
 .hero-copy{padding:2rem 0 1.6rem}.wm{font-size:clamp(3.4rem,17vw,5.4rem);margin-bottom:1.1rem}
 .lead{font-size:1.2rem}.hero-copy p.txt{font-size:1.02rem;margin-bottom:1.4rem}
-.hero-cta .btn{width:100%}.hero-art{min-height:0;aspect-ratio:4/4.6;margin:0 calc(-1*clamp(1.1rem,4vw,2.5rem))}
-.hero-art .shot{inset:0}.hero-art .shot img{object-position:50% 16%}
-.hero-art .shot:before{background:linear-gradient(0deg,var(--ink) 0%,rgba(20,19,17,0) 30%),linear-gradient(180deg,var(--ink) 0%,rgba(20,19,17,0) 18%)}
-.hero-art .ghost-q{font-size:6rem;right:1rem;top:1.2rem;bottom:auto}}
+.hero-cta .btn{width:100%}.hero-art{padding:0;margin:0 calc(-1*clamp(1.1rem,4vw,2.5rem))}.hero-art img{max-width:none;aspect-ratio:900/630;-webkit-mask-image:none;mask-image:none}}
 /* Sections */
 section{padding:clamp(3.2rem,8vw,6rem) 0}
 section.alt{background:var(--ink2);border-block:1px solid var(--line)}
@@ -142,7 +135,6 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .fine{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 @media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
 @media(max-width:480px){.fcols{grid-template-columns:1fr}}
-.sosline{background:#0e0d0c;color:var(--mute);font-size:.85rem;text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -151,11 +143,10 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 <details class="burger"><summary>Menü</summary><ul><li><a href="/">Start</a></li><li><a href="/folgen/">Folgen</a></li><li><a href="/ueber/">Über Sven</a></li><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/" aria-current="page">Kontakt</a></li></ul></details></div></header>
 <main id="main"><div class="page-h"><div class="wrap"><p class="eyebrow">Kontakt</p><h1>Hinweise &amp; Korrekturen</h1><p>Du hast einen Fehler gefunden, eine Quelle, die fehlt, oder eine Frage zu einer Folge? Schreib uns. Korrekturen erscheinen mit Datum auf der Folgenseite.</p></div></div>
 <section><div class="wrap"><div class="prose"><h2>Redaktion</h2><p><a href="mailto:info@cogether.de?subject=Sind%20hier%20alle%20verr%C3%BCckt%3F">info@cogether.de</a></p>
-<h2>Gast werden</h2><p>Für Gesprächsvorschläge nutze bitte das <a href="/gast-werden/">Bewerbungsformular</a>.</p>
-<div class="note">Dies ist kein Krisendienst. In einer akuten Krise erreichst Du die Telefonseelsorge kostenlos unter 116 123, im Notfall den Notruf 112.</div></div></div></section></main>
+<h2>Gast werden</h2><p>Für Gesprächsvorschläge nutze bitte das <a href="/gast-werden/">Bewerbungsformular</a>.</p></div></div></section></main>
 <footer class="foot"><div class="wrap"><div class="fcols">
 <div><a class="logo" href="/"><svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg><span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven Ulrich über Gesellschaft, Politik, Beziehungen und die Frage, wer bestimmt, was normal ist.</p></div>
 <div><h3>Weitere Portale</h3><ul><li><a href="https://borderallein.de/" rel="noopener" target="_blank">Border Allein</a></li><li><a href="https://cogether.de/" rel="noopener" target="_blank">CoGether</a></li><li><a href="https://cogether-software.de/" rel="noopener" target="_blank">CoGether Software</a></li><li><a href="https://business.cogether.de/" rel="noopener" target="_blank">CoGether für Organisationen</a></li><li><a href="https://selbstfokus.de/" rel="noopener" target="_blank">Selbstfokus</a></li><li><a href="https://adhsbegleitung.de/" rel="noopener" target="_blank">ADHS Begleitung</a></li><li><a href="https://xn--borderlinefralle-tzb.de/" rel="noopener" target="_blank">Borderline für alle</a></li><li><a href="https://zieleumsetzen.de/" rel="noopener" target="_blank">Ziele umsetzen</a></li><li><a href="https://guidanceobservatory.com/" rel="noopener" target="_blank">Guidance Observatory</a></li><li><a href="https://gedankenkotze.de/" rel="noopener" target="_blank">Podcast Gedankenkotze</a></li></ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="https://borderallein.de/podcast/" rel="noopener">Frühere Folgen (Border Allein)</a></li><li><a href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Spotify</a></li><li><a href="https://www.youtube.com/@cogether" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.instagram.com/borderallein_official" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.tiktok.com/@borderallein_official" rel="noopener" target="_blank">TikTok</a></li></ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
-<p class="fine">Meinung und Erlebtes sind als solche gekennzeichnet, Tatsachenaussagen mit Quellen belegt. Kein Ersatz für Diagnose oder Therapie. In einer Krise: Telefonseelsorge 116 123 (kostenlos), Notruf 112. © 2026 BA Entertainment</p></div></footer></body></html>
+<p class="fine">Meinung und Erlebtes sind als solche gekennzeichnet, Tatsachenaussagen mit Quellen belegt. © 2026 BA Entertainment</p></div></footer></body></html>

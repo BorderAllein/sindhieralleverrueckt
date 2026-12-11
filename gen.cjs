@@ -81,9 +81,9 @@ details.burger li a:hover{background:var(--card2)}}
 .tl:hover{color:var(--yel)}
 /* Hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:stretch;min-height:min(78vh,760px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:min(78vh,760px)}
 .hero-copy{padding:clamp(2.5rem,6vw,5rem) clamp(0rem,3vw,2.5rem) clamp(2.5rem,6vw,4.5rem) 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
-.wm{font-size:clamp(3.6rem,10.4vw,9.4rem);line-height:.9;margin:0 0 1.6rem}
+.wm{font-size:clamp(3.6rem,8.4vw,7.6rem);line-height:.9;margin:0 0 1.6rem}
 .wm .l1{display:block;font-size:.585em;letter-spacing:.02em;color:var(--chalk)}
 .wm .l2{display:block;color:var(--chalk);padding-top:.22em}
 .wm .l2 .q{color:var(--yel)}
@@ -91,19 +91,12 @@ details.burger li a:hover{background:var(--card2)}}
 .lead:after{content:"";display:block;width:3.2rem;height:4px;background:var(--yel);margin-top:1rem}
 .hero-copy p.txt{max-width:38rem;font-size:1.1rem;color:#e4dfd3;margin:0 0 2rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:1rem 1.2rem;align-items:center}
-.hero-art{position:relative;min-height:420px}
-.hero-art .shot{position:absolute;inset:0 -2.5rem 0 0;overflow:hidden}
-.hero-art .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.08)}
-.hero-art .shot:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ink) 0%,rgba(20,19,17,.55) 22%,rgba(20,19,17,0) 52%),linear-gradient(0deg,var(--ink) 0%,rgba(20,19,17,0) 22%)}
-.hero-art .ghost-q{position:absolute;right:2%;top:3%;z-index:2;font:700 clamp(7rem,12vw,11rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px var(--yel);pointer-events:none}
-.hero-art .ghost-q.b{transform:translate(-16px,14px);opacity:.5}.hero-art .ghost-q.c{transform:translate(-32px,28px);opacity:.25}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:flex-end;padding:1.5rem 0}
+.hero-art img{width:100%;max-width:640px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%),linear-gradient(180deg,transparent 0,#000 6%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 4%),linear-gradient(180deg,transparent 0,#000 6%);mask-composite:intersect;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}
 .hero-copy{padding:2rem 0 1.6rem}.wm{font-size:clamp(3.4rem,17vw,5.4rem);margin-bottom:1.1rem}
 .lead{font-size:1.2rem}.hero-copy p.txt{font-size:1.02rem;margin-bottom:1.4rem}
-.hero-cta .btn{width:100%}.hero-art{min-height:0;aspect-ratio:4/4.6;margin:0 calc(-1*clamp(1.1rem,4vw,2.5rem))}
-.hero-art .shot{inset:0}.hero-art .shot img{object-position:50% 16%}
-.hero-art .shot:before{background:linear-gradient(0deg,var(--ink) 0%,rgba(20,19,17,0) 30%),linear-gradient(180deg,var(--ink) 0%,rgba(20,19,17,0) 18%)}
-.hero-art .ghost-q{font-size:6rem;right:1rem;top:1.2rem;bottom:auto}}
+.hero-cta .btn{width:100%}.hero-art{padding:0;margin:0 calc(-1*clamp(1.1rem,4vw,2.5rem))}.hero-art img{max-width:none;aspect-ratio:900/630;-webkit-mask-image:none;mask-image:none}}
 /* Sections */
 section{padding:clamp(3.2rem,8vw,6rem) 0}
 section.alt{background:var(--ink2);border-block:1px solid var(--line)}
@@ -177,7 +170,6 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .fine{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 @media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
 @media(max-width:480px){.fcols{grid-template-columns:1fr}}
-.sosline{background:#0e0d0c;color:var(--mute);font-size:.85rem;text-align:center;padding:.55rem 1rem;border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 `;
 
@@ -206,7 +198,7 @@ function layout({ title, desc, url, body, cur, ogImage, ld, noindex }) {
 <div><h3>Weitere Portale</h3><ul>${ext(NETWORK.portale)}</ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="${SHOW.archiv}" rel="noopener">Frühere Folgen (Border Allein)</a></li>${ext(NETWORK.social)}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
-<p class="fine">Meinung und Erlebtes sind als solche gekennzeichnet, Tatsachenaussagen mit Quellen belegt. Kein Ersatz für Diagnose oder Therapie. In einer Krise: Telefonseelsorge 116 123 (kostenlos), Notruf 112. © ${BUILD.slice(0, 4)} BA Entertainment</p></div></footer></body></html>`;
+<p class="fine">Meinung und Erlebtes sind als solche gekennzeichnet, Tatsachenaussagen mit Quellen belegt. © ${BUILD.slice(0, 4)} BA Entertainment</p></div></footer></body></html>`;
 }
 
 function write(rel, html) {
@@ -230,7 +222,7 @@ write('index.html', layout({
 <p class="lead">Wer bestimmt eigentlich, was normal ist?</p>
 <p class="txt">Ich bin Sven Ulrich. Hier geht’s um Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Um das, worüber alle reden, und das, worüber wir lieber schweigen. Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
 <div class="hero-cta">${heroBtn}</div></div>
-<div class="hero-art"><div class="shot"><img src="/assets/img/sven-portrait.jpg" alt="Sven Ulrich im Anzug, schwarzweiß, mit Blick zur Seite" width="1086" height="1448" fetchpriority="high"></div><span class="ghost-q c" aria-hidden="true">?</span><span class="ghost-q b" aria-hidden="true">?</span><span class="ghost-q a" aria-hidden="true">?</span></div></div></div>
+<div class="hero-art"><picture><source media="(max-width:860px)" srcset="/assets/img/cover-mobil.webp" width="900" height="630"><img src="/assets/img/cover-900.webp" alt="Cover „Sind hier alle verrückt?“: Sven Ulrich mit verschränkten Armen, links drei gelbe Fragezeichen-Konturen" width="900" height="900" fetchpriority="high"></picture></div></div></div>
 <section id="folgen"><div class="wrap"><p class="eyebrow">Folgen</p><h2 class="h2">Neu im Gespräch</h2>
 ${episodes.length ? `<div class="cards">${episodes.slice(0, 3).map(epCard).join('')}</div><p style="margin-top:2rem"><a class="tl" href="/folgen/">Alle Folgen →</a></p>` : emptyState}</div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow">Worum es hier geht</p><h2 class="h2">Haltung, kein Lärm</h2><p class="sub">Tagesaktuelle Debatten, dauerhafte menschliche Konflikte, persönliche Erfahrungen und kontroverse Gespräche. Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich.</p>
@@ -316,8 +308,7 @@ write('kontakt/index.html', layout({
   title: 'Kontakt | Sind hier alle verrückt?', desc: 'Hinweise, Korrekturen und Fragen zum Podcast „Sind hier alle verrückt?“.', url: '/kontakt/', cur: '/kontakt/',
   body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Kontakt</p><h1>Hinweise &amp; Korrekturen</h1><p>Du hast einen Fehler gefunden, eine Quelle, die fehlt, oder eine Frage zu einer Folge? Schreib uns. Korrekturen erscheinen mit Datum auf der Folgenseite.</p></div></div>
 <section><div class="wrap"><div class="prose"><h2>Redaktion</h2><p><a href="mailto:info@cogether.de?subject=Sind%20hier%20alle%20verr%C3%BCckt%3F">info@cogether.de</a></p>
-<h2>Gast werden</h2><p>Für Gesprächsvorschläge nutze bitte das <a href="/gast-werden/">Bewerbungsformular</a>.</p>
-<div class="note">Dies ist kein Krisendienst. In einer akuten Krise erreichst Du die Telefonseelsorge kostenlos unter 116 123, im Notfall den Notruf 112.</div></div></div></section>`,
+<h2>Gast werden</h2><p>Für Gesprächsvorschläge nutze bitte das <a href="/gast-werden/">Bewerbungsformular</a>.</p></div></div></section>`,
 }));
 
 // ---------- Rechtliches (Angaben wie auf selbstfokus.de / BA Entertainment)
