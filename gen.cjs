@@ -217,7 +217,7 @@ function layout({ title, desc, url, body, cur, ogImage, ld, noindex }) {
   const img = ogImage || SITE + '/assets/img/og.png';
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canon}">${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex?'':`<link rel="canonical" href="${canon}">`}${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#141311">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sind hier alle verrückt?"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${img}"><meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
@@ -254,7 +254,7 @@ const heroBtn = episodes.length
   : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
 write('index.html', layout({
   title: 'Sind hier alle verrückt? Der Podcast mit Sven', desc: 'Wer bestimmt eigentlich, was normal ist? Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Podcast mit Sven.', url: '/',
-  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', author: { '@type': 'Person', name: 'Sven' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
+  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', sameAs: [SHOW.spotify, SHOW.archiv], author: { '@type': 'Person', name: 'Sven', url: SITE + '/ueber/' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
   body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
 <p class="lead2">Der Podcast mit Sven (Border Allein) über Politik, Gesellschaft und persönliche Grenzen.</p>
@@ -296,7 +296,7 @@ for (const e of episodes) {
 
 // ---------- Über
 write('ueber/index.html', layout({
-  title: 'Über Sven | Sind hier alle verrückt?', desc: 'Sven über seine Perspektive, Border Allein und warum er Politik, Gesellschaft und persönliche Fragen zusammen denkt.', url: '/ueber/', cur: '/ueber/',
+  title: 'Über Sven | Sind hier alle verrückt?', ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: SITE + '/ueber/', mainEntity: { '@type': 'Person', name: 'Sven', url: SITE + '/ueber/', sameAs: ['https://borderallein.de/', 'https://www.instagram.com/borderallein_official/', 'https://www.tiktok.com/@borderallein_official'] } }, desc: 'Sven über seine Perspektive, Border Allein und warum er Politik, Gesellschaft und persönliche Fragen zusammen denkt.', url: '/ueber/', cur: '/ueber/',
   body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Über Sven</p><h1>Ich sage, wie <span class="mg">ich</span> es sehe.</h1></div></div>
 <section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448"></div><div class="prose">
 <p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen. Und wo wir anfangen können, sie zu hinterfragen.</p>
@@ -372,7 +372,7 @@ write('404.html', layout({ title: 'Seite nicht gefunden | Sind hier alle verrüc
 // ---------- Technik
 const urls = ['/', '/folgen/', '/ueber/', '/gast-werden/', '/kontakt/', '/impressum/', '/datenschutz/'].concat(episodes.map((e) => `/folgen/${e.slug}/`));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${BUILD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `# Oeffentliche Inhalte sind fuer Suche und KI-Suche erreichbar. Bewerbungsdaten liegen nicht auf dieser Domain.\n# Suchcrawler (Suche/Zitat): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot\n# Trainingscrawler/Tokens: GPTBot, Google-Extended, ClaudeBot, CCBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('CNAME', 'sindhieralleverrueckt.de\n');
 write('favicon.svg', FAV);
 write('.nojekyll', '');
