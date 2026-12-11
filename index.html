@@ -59,6 +59,7 @@ details.burger li a:hover{background:var(--card2)}}
 .wm .l2{display:block;color:var(--chalk);padding-top:.2em;white-space:nowrap;animation:rv .8s .1s cubic-bezier(.2,.8,.2,1) both}
 .wm .l2 .q{color:var(--yel)}
 @keyframes rv{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(0 0 -25% 0);transform:none}}
+.mg{font-style:normal;color:var(--mag)}
 .tag{font:600 .85rem/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk);margin:-.6rem 0 1.6rem;display:flex;gap:.7rem;align-items:center}.tag:before{content:"";width:1.6rem;height:2px;background:var(--yel)}
 .lead{font:600 clamp(1.2rem,2.2vw,1.6rem)/1.25 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1rem;max-width:26rem}
 .hero-copy p.txt{max-width:30rem;font-size:1.05rem;color:#e8e3d7;margin:0 0 1.8rem}
@@ -111,6 +112,8 @@ section.alt{background:var(--ink2);border-block:1px solid var(--line)}
 /* Seiten */
 .page-h{padding:clamp(2.8rem,7vw,5.2rem) 0 clamp(1.8rem,4vw,2.6rem);border-bottom:1px solid var(--line)}
 .page-h h1{font-size:clamp(2.7rem,8vw,6rem)}
+.page-h h1.gh{font-size:clamp(2rem,4.6vw,3.6rem);max-width:22ch;line-height:1.04}
+.page-h.cp{padding:clamp(1.8rem,4vw,2.8rem) 0 1.4rem}.page-h.cp p{font-size:1.05rem;margin-top:.8rem;max-width:46rem}
 .page-h p{max-width:42rem;font-size:1.2rem;color:#e0dbcf;margin:1.2rem 0 0}
 .prose{max-width:46rem}.prose h2{font-size:1.9rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.35rem;margin:1.8rem 0 .5rem}
 .prose p,.prose li{color:#e4dfd3}.prose a{text-decoration-color:var(--yel);text-underline-offset:4px}
@@ -174,11 +177,11 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 <main id="main"><div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven Ulrich blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
 <p class="tag">Sven (Border Allein)</p>
-<p class="lead">Wer bestimmt eigentlich, was normal ist?</p>
+<p class="lead">Wer bestimmt eigentlich, was <em class="mg">normal</em> ist?</p>
 <p class="txt">Ich bin Sven Ulrich. Hier geht’s um Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Um das, worüber alle reden, und das, worüber wir lieber schweigen. Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
 <div class="hero-cta"><a class="btn" href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Podcast folgen</a><a class="tl" href="/gast-werden/">Gast werden</a></div></div></div></div>
 <section class="dispute"><div class="wrap"><span class="lab rev">Die Streitfrage</span><h2 class="rev">Wo hört Fürsorge auf und wo fängt <em>Kontrolle</em> an?</h2>
-<div class="pos rev"><p><small>Position A</small>„Wer sich sorgt, darf eingreifen.“</p><p><small>Position B</small>„Wer eingreift, ohne zu fragen, kontrolliert.“</p></div>
+<div class="pos rev"><p><small>Position A</small>Fürsorge heißt: da sein, wenn jemand mich braucht.</p><p><small>Position B</small>Kontrolle beginnt, wo ich entscheide, was für den anderen gut ist.</p></div>
 <p class="rev"><a class="txtlink" href="/gast-werden/">Die Folge dazu kommt. Bis dahin: Sag mir, wo du die Grenze ziehst.</a></p></div></section>
 <section id="folgen"><div class="wrap"><p class="eyebrow rev">Folgen</p><h2 class="h2 rev">Neu im Gespräch</h2>
 <div class="empty"><svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg><div><h3>Hier startet der Podcast mit der nächsten Folge.</h3><p>Neue Folgen erscheinen hier mit Einordnung und überprüfbaren Quellen und gleichzeitig bei Border Allein. Die bisherigen Folgen findest Du weiter dort.</p><a class="tl" href="https://borderallein.de/podcast/" rel="noopener">Frühere Folgen bei Border Allein →</a></div></div></div></section>

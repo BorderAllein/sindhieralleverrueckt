@@ -94,6 +94,7 @@ details.burger li a:hover{background:var(--card2)}}
 .wm .l2{display:block;color:var(--chalk);padding-top:.2em;white-space:nowrap;animation:rv .8s .1s cubic-bezier(.2,.8,.2,1) both}
 .wm .l2 .q{color:var(--yel)}
 @keyframes rv{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(0 0 -25% 0);transform:none}}
+.mg{font-style:normal;color:var(--mag)}
 .tag{font:600 .85rem/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk);margin:-.6rem 0 1.6rem;display:flex;gap:.7rem;align-items:center}.tag:before{content:"";width:1.6rem;height:2px;background:var(--yel)}
 .lead{font:600 clamp(1.2rem,2.2vw,1.6rem)/1.25 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1rem;max-width:26rem}
 .hero-copy p.txt{max-width:30rem;font-size:1.05rem;color:#e8e3d7;margin:0 0 1.8rem}
@@ -146,6 +147,8 @@ section.alt{background:var(--ink2);border-block:1px solid var(--line)}
 /* Seiten */
 .page-h{padding:clamp(2.8rem,7vw,5.2rem) 0 clamp(1.8rem,4vw,2.6rem);border-bottom:1px solid var(--line)}
 .page-h h1{font-size:clamp(2.7rem,8vw,6rem)}
+.page-h h1.gh{font-size:clamp(2rem,4.6vw,3.6rem);max-width:22ch;line-height:1.04}
+.page-h.cp{padding:clamp(1.8rem,4vw,2.8rem) 0 1.4rem}.page-h.cp p{font-size:1.05rem;margin-top:.8rem;max-width:46rem}
 .page-h p{max-width:42rem;font-size:1.2rem;color:#e0dbcf;margin:1.2rem 0 0}
 .prose{max-width:46rem}.prose h2{font-size:1.9rem;margin:2.4rem 0 .8rem}.prose h3{font-size:1.35rem;margin:1.8rem 0 .5rem}
 .prose p,.prose li{color:#e4dfd3}.prose a{text-decoration-color:var(--yel);text-underline-offset:4px}
@@ -253,7 +256,7 @@ write('index.html', layout({
   body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven Ulrich blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
 <p class="tag">Sven (Border Allein)</p>
-<p class="lead">Wer bestimmt eigentlich, was normal ist?</p>
+<p class="lead">Wer bestimmt eigentlich, was <em class="mg">normal</em> ist?</p>
 <p class="txt">Ich bin Sven Ulrich. Hier geht’s um Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Um das, worüber alle reden, und das, worüber wir lieber schweigen. Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
 <div class="hero-cta">${heroBtn}</div></div></div></div>
 <section class="dispute"><div class="wrap"><span class="lab rev">Die Streitfrage</span><h2 class="rev">${SF.frage.replace(/(Kontrolle)/,'<em>$1</em>')}</h2>
@@ -304,8 +307,8 @@ write('ueber/index.html', layout({
 // ---------- Gast werden
 write('gast-werden/index.html', layout({
   title: 'Gast werden | Sind hier alle verrückt?', desc: 'Du willst mit Sven Ulrich reden? Bring eine These mit. Bewerbung als Gast im Podcast „Sind hier alle verrückt?“.', url: '/gast-werden/', cur: '/gast-werden/',
-  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Gast werden</p><h1>Du willst mit mir reden?<br>Dann bring eine These mit.</h1><p>Vielleicht hast du etwas erlebt, das deinen Blick verändert hat. Vielleicht widersprichst du mir in einem Punkt, der dir wichtig ist. Schreib mir, worüber wir reden sollten und warum dieses Gespräch gerade jetzt geführt werden sollte.</p></div></div>
-<section><div class="wrap" style="max-width:860px"><div class="formcard">
+  body: `<div class="page-h cp"><div class="wrap"><p class="eyebrow">Gast werden</p><h1 class="gh">Du willst mit mir reden? Dann bring eine These mit.</h1><p>Vielleicht hast du etwas erlebt, das deinen Blick verändert hat. Vielleicht widersprichst du mir in einem Punkt, der dir wichtig ist. Schreib mir, worüber wir reden sollten und warum dieses Gespräch gerade jetzt geführt werden sollte.</p></div></div>
+<section style="padding-top:1.6rem"><div class="wrap" style="max-width:860px"><div class="formcard">
 <form id="gast" novalidate><div class="fgrid">
 <div class="fld"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"><div class="msg" id="m-name" role="alert">Bitte sag mir Deinen Namen.</div></div>
 <div class="fld"><label for="f-email">E-Mail <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><div class="msg" id="m-email" role="alert">Bitte gib eine gültige E-Mail-Adresse an.</div></div>
