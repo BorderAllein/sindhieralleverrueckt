@@ -1,4 +1,3 @@
-{ "frage": "Wo hört Fürsorge auf und wo fängt Kontrolle an?",
-  "a": "Fürsorge heißt: da sein, wenn jemand mich braucht.",
-  "b": "Kontrolle beginnt, wo ich entscheide, was für den anderen gut ist.",
+{ "frage": "Darf ich gegen deinen Willen eingreifen, wenn ich glaube, dass du Hilfe brauchst?",
+  "key": "gegen deinen Willen",
   "folgeSlug": null }

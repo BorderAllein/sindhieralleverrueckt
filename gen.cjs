@@ -94,9 +94,10 @@ details.burger li a:hover{background:var(--card2)}}
 .wm .l2 .q{color:var(--yel)}
 @keyframes rv{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(0 0 -25% 0);transform:none}}
 .mg{font-style:normal;color:var(--mag)}
+.lead2{font:600 clamp(1.1rem,2vw,1.4rem)/1.3 Inter,sans-serif;color:var(--chalk);margin:-.4rem 0 .9rem;max-width:30rem;padding-left:1rem;border-left:4px solid var(--yel)}
 .tag{font:600 .85rem/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk);margin:-.6rem 0 1.6rem;display:flex;gap:.7rem;align-items:center}.tag:before{content:"";width:1.6rem;height:2px;background:var(--yel)}
 .lead{font:600 clamp(1.2rem,2.2vw,1.6rem)/1.25 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 1rem;max-width:26rem}
-.hero-copy p.txt{max-width:30rem;font-size:1.05rem;color:#e8e3d7;margin:0 0 1.8rem}
+.hero-copy p.txt{max-width:30rem;font-size:1.05rem;color:#e8e3d7;margin:0 0 1.4rem}
 .hero-cta{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
 @media(max-width:860px){.hero{min-height:0}.hero .wrap{display:block}
 .hero-photo{position:relative;width:auto;height:min(100vw,452px);margin:0}.hero .wrap{min-height:0}
@@ -184,11 +185,12 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 ::selection{background:var(--yel);color:var(--ink)}
 .tl:hover{color:var(--yel)}.card:hover{border-color:var(--yel)}
 .txtlink{display:inline-block;padding:.4rem 0;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--chalk)}.txtlink:hover{color:var(--yel)}.dispute .txtlink{text-decoration-color:var(--mag)}.dispute .txtlink:hover{color:var(--mag)}
-.dispute{position:relative;overflow:hidden;padding:clamp(4rem,10vw,8rem) 0;background:var(--ink);border-bottom:1px solid var(--line)}
+.dispute{position:relative;overflow:hidden;padding:clamp(2.6rem,6vw,4.6rem) 0;background:var(--ink);border-bottom:1px solid var(--line)}
 .dispute:before{content:"?";position:absolute;right:-3%;top:-18%;font:700 clamp(22rem,52vw,48rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(243,79,165,.35);pointer-events:none}
 .dispute .wrap{position:relative}
 .dispute .lab{display:inline-block;background:var(--mag);color:var(--ink);font:700 .8rem/1 Inter;letter-spacing:.18em;text-transform:uppercase;padding:.6rem .9rem;margin-bottom:1.8rem}
-.dispute h2{font-size:clamp(2.6rem,8.2vw,7.4rem);line-height:.96;max-width:15ch;margin-bottom:2.4rem}
+.dispute h2{font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.04;max-width:26ch;margin-bottom:1.6rem}
+.small2{margin:1.4rem 0 0;color:var(--mute)}
 .dispute h2 em{font-style:normal;color:var(--mag)}
 .pos{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:880px;margin-bottom:2.4rem}
 .pos p{margin:0;padding:1.5rem 1.6rem;font:600 clamp(1.15rem,2.2vw,1.55rem)/1.25 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;background:var(--card);border-top:4px solid var(--chalk)}
@@ -245,22 +247,21 @@ const emptyState = `<div class="empty">${QMARK}<div><h3>Hier startet der Podcast
 // ---------- Start
 const SF = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'streitfrage.json'), 'utf8'));
 const sfEp = SF.folgeSlug && episodes.find((e) => e.slug === SF.folgeSlug);
-const sfLink = sfEp ? `<a class="txtlink" href="/folgen/${sfEp.slug}/">Zur Folge dazu</a>` : `<a class="txtlink" href="/gast-werden/">Die Folge dazu kommt. Bis dahin: Sag mir, wo du die Grenze ziehst.</a>`;
+const sfCta = sfEp ? `<a class="btn" href="/folgen/${sfEp.slug}/">Folge hören</a>` : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a>`;
 const heroBtn = episodes.length
   ? `<a class="btn" href="/folgen/${episodes[0].slug}/">Aktuelle Folge hören</a><a class="tl" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a>`
-  : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
+  : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
 write('index.html', layout({
   title: 'Sind hier alle verrückt? Der Podcast mit Sven Ulrich', desc: 'Wer bestimmt eigentlich, was normal ist? Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Podcast mit Sven Ulrich.', url: '/',
   ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', author: { '@type': 'Person', name: 'Sven Ulrich' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
   body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven Ulrich blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
-<p class="tag">Sven (Border Allein)</p>
-<p class="lead">Wer bestimmt eigentlich, was <em class="mg">normal</em> ist?</p>
-<p class="txt">Ich bin Sven Ulrich. Hier geht’s um Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Um das, worüber alle reden, und das, worüber wir lieber schweigen. Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
+<p class="lead2">Der Podcast mit Sven (Border Allein) über Politik, Gesellschaft und persönliche Grenzen.</p>
+<p class="txt">Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
 <div class="hero-cta">${heroBtn}</div></div></div></div>
-<section class="dispute"><div class="wrap"><span class="lab rev">Die Streitfrage</span><h2 class="rev">${SF.frage.replace(/(Kontrolle)/,'<em>$1</em>')}</h2>
-<div class="pos rev"><p><small>Position A</small>${SF.a}</p><p><small>Position B</small>${SF.b}</p></div>
-<p class="rev">${sfLink}</p></div></section>
+<section class="dispute"><div class="wrap"><span class="lab">Die Streitfrage</span><h2>${SF.frage.replace(SF.key,'<em>'+SF.key+'</em>')}</h2>
+<div class="hero-cta">${sfCta}<a class="tl" href="${SHOW.archiv}" rel="noopener">Border-Allein-Archiv</a></div>
+<p class="small2">Du willst widersprechen? <a class="txtlink" href="/gast-werden/">Gast werden</a></p></div></section>
 <section id="folgen"><div class="wrap"><p class="eyebrow rev">Folgen</p><h2 class="h2 rev">Neu im Gespräch</h2>
 ${episodes.length ? `<div class="cards">${episodes.slice(0, 3).map(epCard).join('')}</div><p style="margin-top:2rem"><a class="tl" href="/folgen/">Alle Folgen →</a></p>` : emptyState}</div></section>
 <section class="alt"><div class="wrap"><p class="eyebrow rev">Worum es hier geht</p><h2 class="h2 rev">Haltung, kein Lärm</h2><p class="sub rev">Tagesaktuelle Debatten, dauerhafte menschliche Konflikte, persönliche Erfahrungen und kontroverse Gespräche. Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich.</p>
