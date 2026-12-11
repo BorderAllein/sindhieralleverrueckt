@@ -84,7 +84,7 @@ details.burger li a:hover{background:var(--card2)}}
 .hero-photo{position:absolute;top:0;bottom:0;right:0;width:max(62%,calc(50% + 160px));z-index:0}
 .hero-photo img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 98%);mask-composite:intersect}
 .hero-photo:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 62% 38%,rgba(243,79,165,.10),transparent 70%);mix-blend-mode:screen;pointer-events:none}
-.oq{position:absolute;z-index:1;font:700 clamp(7rem,13.5vw,12.5rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2.5px var(--yel);pointer-events:none;opacity:0;animation:qin .9s cubic-bezier(.2,.8,.2,1) forwards;left:calc(6% + 190px);top:-3%}
+.oq{position:absolute;z-index:1;font:700 clamp(7rem,13.5vw,12.5rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2.5px var(--yel);pointer-events:none;opacity:0;animation:qin .9s cubic-bezier(.2,.8,.2,1) forwards;left:calc(6% + 190px);top:2%}
 .oq.o2{transform:translate(-44px,36px);animation-delay:.25s;--o:.55}.oq.o3{transform:translate(-88px,72px);animation-delay:.5s;--o:.28}.oq.o1{animation-delay:0s;--o:1}
 @keyframes qin{from{opacity:0;translate:60px 0}to{opacity:var(--o,1);translate:0 0}}
 .hero-copy{position:relative;z-index:3;width:min(100%,640px);padding:clamp(2rem,5vw,4rem) 0 clamp(2.4rem,5vw,4rem)}
