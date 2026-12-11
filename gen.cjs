@@ -79,12 +79,12 @@ details.burger li a:hover{background:var(--card2)}}
 .tl{display:inline-block;padding:.45rem 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--yel);text-decoration-thickness:2px}
 .tl:hover{color:var(--yel)}
 /* Hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate;min-height:min(calc(100svh - 68px),860px)}
-.hero .wrap{position:relative;z-index:3;min-height:min(calc(100svh - 68px),860px);display:flex;align-items:center}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate;min-height:min(calc(100svh - 120px),760px)}
+.hero .wrap{position:relative;z-index:3;min-height:min(calc(100svh - 120px),760px);display:flex;align-items:center}
 .hero-photo{position:absolute;top:0;bottom:0;right:0;width:max(62%,calc(50% + 160px));z-index:0}
 .hero-photo img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,#000 62%,transparent 98%);mask-composite:intersect}
 .hero-photo:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 62% 38%,rgba(243,79,165,.10),transparent 70%);mix-blend-mode:screen;pointer-events:none}
-.oq{position:absolute;z-index:1;font:700 clamp(7rem,13.5vw,12.5rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2.5px var(--yel);pointer-events:none;opacity:0;animation:qin .9s cubic-bezier(.2,.8,.2,1) forwards;left:calc(6% + 150px);top:2%}
+.oq{position:absolute;z-index:1;font:700 clamp(7rem,13.5vw,12.5rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2.5px var(--yel);pointer-events:none;opacity:0;animation:qin .9s cubic-bezier(.2,.8,.2,1) forwards;left:calc(6% + 190px);top:-3%}
 .oq.o2{transform:translate(-44px,36px);animation-delay:.25s;--o:.55}.oq.o3{transform:translate(-88px,72px);animation-delay:.5s;--o:.28}.oq.o1{animation-delay:0s;--o:1}
 @keyframes qin{from{opacity:0;translate:60px 0}to{opacity:var(--o,1);translate:0 0}}
 .hero-copy{position:relative;z-index:3;width:min(100%,640px);padding:clamp(2rem,5vw,4rem) 0 clamp(2.4rem,5vw,4rem)}
@@ -186,7 +186,7 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .tl:hover{color:var(--yel)}.card:hover{border-color:var(--yel)}
 .txtlink{display:inline-block;padding:.4rem 0;font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--chalk)}.txtlink:hover{color:var(--yel)}.dispute .txtlink{text-decoration-color:var(--mag)}.dispute .txtlink:hover{color:var(--mag)}
 .dispute{position:relative;overflow:hidden;padding:clamp(2.6rem,6vw,4.6rem) 0;background:var(--ink);border-bottom:1px solid var(--line)}
-.dispute:before{content:"?";position:absolute;right:-3%;top:-18%;font:700 clamp(22rem,52vw,48rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(243,79,165,.35);pointer-events:none}
+.dispute:before{content:"?";position:absolute;right:-9%;top:-18%;font:700 clamp(22rem,52vw,48rem)/.8 Oswald,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(243,79,165,.22);pointer-events:none}
 .dispute .wrap{position:relative}
 .dispute .lab{display:inline-block;background:var(--mag);color:var(--ink);font:700 .8rem/1 Inter;letter-spacing:.18em;text-transform:uppercase;padding:.6rem .9rem;margin-bottom:1.8rem}
 .dispute h2{font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.04;max-width:26ch;margin-bottom:1.6rem}
@@ -247,7 +247,7 @@ const emptyState = `<div class="empty">${QMARK}<div><h3>Hier startet der Podcast
 // ---------- Start
 const SF = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'streitfrage.json'), 'utf8'));
 const sfEp = SF.folgeSlug && episodes.find((e) => e.slug === SF.folgeSlug);
-const sfCta = sfEp ? `<a class="btn" href="/folgen/${sfEp.slug}/">Folge hören</a>` : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a>`;
+const sfCta = sfEp ? `<a class="btn" href="/folgen/${sfEp.slug}/">Folge hören</a>` : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Jetzt reinhören</a>`;
 const heroBtn = episodes.length
   ? `<a class="btn" href="/folgen/${episodes[0].slug}/">Aktuelle Folge hören</a><a class="tl" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a>`
   : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
@@ -317,7 +317,7 @@ write('gast-werden/index.html', layout({
 <div class="fld full"><label for="f-jetzt">Warum jetzt? <span class="req" aria-hidden="true">*</span><span class="hint">Warum sollte dieses Gespräch gerade jetzt geführt werden?</span></label><textarea id="f-jetzt" name="jetzt" required maxlength="1200" rows="4"></textarea><div class="msg" id="m-jetzt" role="alert">Bitte sag, warum das Gespräch jetzt relevant ist (mindestens 20 Zeichen).</div></div>
 <div class="fld full"><label for="f-link">Link zu Profil, Artikel oder Arbeitsprobe (optional)</label><input id="f-link" name="link" type="url" inputmode="url" placeholder="https://" maxlength="300"><div class="msg" id="m-link" role="alert">Bitte gib einen vollständigen Link an, der mit https:// beginnt, oder lass das Feld leer.</div></div>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<div class="fld full"><div class="chk"><input id="f-dsgvo" name="consent" type="checkbox" required><label for="f-dsgvo" style="font-weight:400;margin:0">Ich habe die <a href="/datenschutz/#bewerbung" target="_blank">Hinweise zur Verarbeitung meiner Bewerbung</a> gelesen und bin einverstanden. <span class="req" aria-hidden="true">*</span></label></div><div class="msg" id="m-consent" role="alert">Bitte stimme der Verarbeitung Deiner Bewerbung zu.</div></div>
+<div class="fld full"><div class="chk"><input id="f-dsgvo" name="consent" type="checkbox" required><label for="f-dsgvo" style="font-weight:400;margin:0">Ich habe die <a class="txtlink" style="padding:.3rem 0" href="/datenschutz/#bewerbung" target="_blank">Hinweise zur Verarbeitung meiner Bewerbung</a> gelesen und bin einverstanden. <span class="req" aria-hidden="true">*</span></label></div><div class="msg" id="m-consent" role="alert">Bitte stimme der Verarbeitung Deiner Bewerbung zu.</div></div>
 </div>
 <p class="note" style="margin-top:1.6rem">Bitte lass sensible persönliche Angaben (zum Beispiel Gesundheitsdaten oder Diagnosen) und Daten Dritter weg. Das Gespräch klären wir später gemeinsam.</p>
 <p style="margin:1.4rem 0 0"><button class="btn" id="send" type="submit">Bewerbung senden</button></p>
