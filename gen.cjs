@@ -228,7 +228,7 @@ function layout({ title, desc, url, body, cur, ogImage, ld, noindex }) {
 <details class="burger"><summary>Menü</summary><ul>${li([['Start', '/']].concat(NAV), cur)}</ul></details></div></header>
 <main id="main">${body}</main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script>
 <footer class="foot"><div class="wrap"><div class="fcols">
-<div><a class="logo" href="/">${QMARK}<span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven Ulrich über Gesellschaft, Politik, Beziehungen und die Frage, wer bestimmt, was normal ist.</p></div>
+<div><a class="logo" href="/">${QMARK}<span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven über Gesellschaft, Politik, Beziehungen und die Frage, wer bestimmt, was normal ist.</p></div>
 <div><h3>Weitere Portale</h3><ul>${ext(NETWORK.portale)}</ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="${SHOW.archiv}" rel="noopener">Frühere Folgen (Border Allein)</a></li>${ext(NETWORK.social)}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
@@ -252,9 +252,9 @@ const heroBtn = episodes.length
   ? `<a class="btn" href="/folgen/${episodes[0].slug}/">Aktuelle Folge hören</a><a class="tl" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a>`
   : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
 write('index.html', layout({
-  title: 'Sind hier alle verrückt? Der Podcast mit Sven Ulrich', desc: 'Wer bestimmt eigentlich, was normal ist? Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Podcast mit Sven Ulrich.', url: '/',
-  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', author: { '@type': 'Person', name: 'Sven Ulrich' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
-  body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven Ulrich blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
+  title: 'Sind hier alle verrückt? Der Podcast mit Sven', desc: 'Wer bestimmt eigentlich, was normal ist? Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Podcast mit Sven.', url: '/',
+  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', author: { '@type': 'Person', name: 'Sven' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
+  body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
 <p class="lead2">Der Podcast mit Sven (Border Allein) über Politik, Gesellschaft und persönliche Grenzen.</p>
 <p class="txt">Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
@@ -267,7 +267,7 @@ ${episodes.length ? `<div class="cards">${episodes.slice(0, 3).map(epCard).join(
 <section class="alt"><div class="wrap"><p class="eyebrow rev">Worum es hier geht</p><h2 class="h2 rev">Haltung, kein Lärm</h2><p class="sub rev">Tagesaktuelle Debatten, dauerhafte menschliche Konflikte, persönliche Erfahrungen und kontroverse Gespräche. Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich.</p>
 <div class="stagger"><div class="rev"><span class="no">01</span><h3>Gesellschaft &amp; Politik</h3><p>Was gilt als vernünftig, was als zu viel? Wer setzt Regeln, und wem nützen sie?</p></div><div class="rev"><span class="no">02</span><h3>Beziehungen &amp; Nähe</h3><p>Erwartungen, Grenzen, Konflikte: das, was zwischen Menschen wirklich entscheidet.</p></div><div class="rev"><span class="no">03</span><h3>Selbstführung</h3><p>Entscheidungen treffen, ohne sich selbst zu verlieren. Auch dann, wenn alle anderes erwarten.</p></div></div>
 <div class="rules"><div><b>Belegt</b>Zahlen und Tatsachen mit Quelle und Datum unter jeder Folge.</div><div><b>Gekennzeichnet</b>Erlebtes und Meinung sind erkennbar als solche benannt.</div><div><b>Korrigiert</b>Fehler werden mit Datum auf der Folgenseite richtiggestellt.</div></div></div></section>
-<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven Ulrich, Porträt" width="1086" height="1448" loading="lazy"></div><div><p class="eyebrow">Über Sven</p><h2 class="h2">Diese Geschichte gehört zu mir.</h2>
+<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448" loading="lazy"></div><div><p class="eyebrow">Über Sven</p><h2 class="h2">Diese Geschichte gehört zu mir.</h2>
 <p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen. Und wo wir anfangen können, sie zu hinterfragen.</p>
 <p><a class="tl" href="/ueber/">Mehr über Sven</a> &nbsp;·&nbsp; <a class="tl" href="https://borderallein.de/" rel="noopener">Border Allein</a> &nbsp;·&nbsp; <a class="tl" href="https://cogether.de/" rel="noopener">CoGether</a></p></div></div></section>
 <div class="band"><div class="wrap"><div><h2>Du willst mit mir reden?</h2><p>Dann bring eine These mit. Schreib mir, worüber wir reden sollten und warum jetzt.</p></div><a class="btn" href="/gast-werden/">Gast werden</a></div></div>`,
@@ -295,9 +295,9 @@ for (const e of episodes) {
 
 // ---------- Über
 write('ueber/index.html', layout({
-  title: 'Über Sven Ulrich | Sind hier alle verrückt?', desc: 'Sven Ulrich über seine Perspektive, Border Allein und warum er Politik, Gesellschaft und persönliche Fragen zusammen denkt.', url: '/ueber/', cur: '/ueber/',
+  title: 'Über Sven | Sind hier alle verrückt?', desc: 'Sven über seine Perspektive, Border Allein und warum er Politik, Gesellschaft und persönliche Fragen zusammen denkt.', url: '/ueber/', cur: '/ueber/',
   body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Über Sven</p><h1>Ich sage, wie ich es sehe.</h1></div></div>
-<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven Ulrich, Porträt" width="1086" height="1448"></div><div class="prose">
+<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448"></div><div class="prose">
 <p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen. Und wo wir anfangen können, sie zu hinterfragen.</p>
 <h2>Meine Haltung</h2><p>Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich: Wer widerspricht, bekommt Raum. Aussagen über andere, Zahlen und Tatsachen müssen belastbar sein und stehen mit Quellen unter jeder Folge. Erlebtes und Meinung kennzeichne ich als solche.</p>
 <h2>Border Allein und CoGether</h2><p>Der Podcast ist aus <a href="https://borderallein.de/" rel="noopener">Border Allein</a> gewachsen. Die frühere Folgen bleiben dort erreichbar, neue Folgen erscheinen hier und zeitgleich bei Border Allein. Wenn Du ein persönliches Anliegen hast, findest Du Begleitung bei <a href="https://cogether.de/coaching/" rel="noopener">CoGether</a>. Das ist ein eigenes Angebot, getrennt vom Podcast.</p>
@@ -306,7 +306,7 @@ write('ueber/index.html', layout({
 
 // ---------- Gast werden
 write('gast-werden/index.html', layout({
-  title: 'Gast werden | Sind hier alle verrückt?', desc: 'Du willst mit Sven Ulrich reden? Bring eine These mit. Bewerbung als Gast im Podcast „Sind hier alle verrückt?“.', url: '/gast-werden/', cur: '/gast-werden/',
+  title: 'Gast werden | Sind hier alle verrückt?', desc: 'Du willst mit Sven reden? Bring eine These mit. Bewerbung als Gast im Podcast „Sind hier alle verrückt?“.', url: '/gast-werden/', cur: '/gast-werden/',
   body: `<div class="page-h cp"><div class="wrap"><p class="eyebrow">Gast werden</p><h1 class="gh">Du willst mit mir reden? Dann bring eine These mit.</h1><p>Vielleicht hast du etwas erlebt, das deinen Blick verändert hat. Vielleicht widersprichst du mir in einem Punkt, der dir wichtig ist. Schreib mir, worüber wir reden sollten und warum dieses Gespräch gerade jetzt geführt werden sollte.</p></div></div>
 <section style="padding-top:1.6rem"><div class="wrap" style="max-width:860px"><div class="formcard">
 <form id="gast" novalidate><div class="fgrid">
@@ -375,5 +375,5 @@ write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('CNAME', 'sindhieralleverrueckt.de\n');
 write('favicon.svg', FAV);
 write('.nojekyll', '');
-write('llms.txt', `# Sind hier alle verrückt?\nPodcast von Sven Ulrich über Gesellschaft, Politik, Beziehungen und Selbstführung. ${SITE}\nFolgen: ${SITE}/folgen/\nFrühere Folgen: ${SHOW.archiv}\n`);
+write('llms.txt', `# Sind hier alle verrückt?\nPodcast von Sven über Gesellschaft, Politik, Beziehungen und Selbstführung. ${SITE}\nFolgen: ${SITE}/folgen/\nFrühere Folgen: ${SHOW.archiv}\n`);
 console.log('gebaut:', urls.length, 'Seiten,', episodes.length, 'Folgen');
