@@ -26,7 +26,7 @@ const NETWORK = { // Domainliste, einmal zentral pflegen (Ziele einzeln geprüft
   ],
   social: [
     ['Spotify', SHOW.spotify],
-    ['YouTube', 'https://www.youtube.com/@cogether'],
+    ['YouTube', 'https://www.youtube.com/@sindhieralleverr%C3%BCckt'],
     ['Instagram', 'https://www.instagram.com/borderallein_official'],
     ['TikTok', 'https://www.tiktok.com/@borderallein_official'],
   ],
