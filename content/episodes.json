@@ -12,7 +12,15 @@
     "sources": [],
     "spotify": "https://open.spotify.com/episode/4ssQgHep4EZyf60uYefseN",
     "borderAllein": "https://borderallein.de/podcast/wann-faengst-du-an-dein-eigenes-leben-zu/",
-    "status": "live"
+    "status": "live",
+    "image": "/assets/img/ep/wann-faengst-du-an-dein-eigenes-leben-zu.webp",
+    "ogImage": "/assets/img/ep/wann-faengst-du-an-dein-eigenes-leben-zu-og.jpg",
+    "durationSec": 3000,
+    "youtube": "https://www.youtube.com/watch?v=IPcRCddbWMM",
+    "themes": [
+      "muster"
+    ],
+    "audioUrl": "https://anchor.fm/s/fe7025e8/podcast/play/131373092/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F439371143-44100-2-cb0108b8dc4068.mp3"
   },
   {
     "guid": "04611562-b940-4479-90e3-b0cdb39efc52",
@@ -27,6 +35,11 @@
     "sources": [],
     "spotify": "https://open.spotify.com/episode/7dOSYODc1vV9ldyXlm1Ee4",
     "borderAllein": "https://borderallein.de/podcast/nochmal-adios-ni-mucho-menos-mis-amigos/",
-    "status": "live"
+    "status": "live",
+    "image": "/assets/img/ep/nochmal-adios-ni-mucho-menos-mis-amigos.webp",
+    "ogImage": "/assets/img/ep/nochmal-adios-ni-mucho-menos-mis-amigos-og.jpg",
+    "durationSec": 823,
+    "themes": [],
+    "audioUrl": "https://anchor.fm/s/fe7025e8/podcast/play/131247206/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-12%2F439196339-44100-2-8e98074518202.mp3"
   }
 ]

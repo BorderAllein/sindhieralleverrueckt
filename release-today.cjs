@@ -26,6 +26,18 @@ const AD=/bryght|academy|akademie|calendly|patreon|verticalsync|vertical sync|po
   const sid=known[title]||[...new Set([...emb.matchAll(/spotify:episode:([A-Za-z0-9]+)/g)].map(x=>x[1]))][0];
   const slug=slugify(title).split('-').slice(0,8).join('-');
   const rec={guid,spotifyId:sid,chapters,transcript,slug,title,date:d,dateLabel:new Date(d).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}),intro:(keep[0]||'').replace(/<[^>]+>/g,'').slice(0,300),body:keep.join(''),sources:[],spotify:sid?'https://open.spotify.com/episode/'+sid:undefined,borderAllein:'https://borderallein.de/podcast/'+slug+'/',status:'live'};
+  // Podcast-Heimat: Dauer, Cover (WebP + OG-JPG), Audio-URL, YouTube-Zuordnung ueber Laufzeit. themes bleibt, wenn schon gesetzt (Redaktion pflegt).
+  const dt=tag(it,'itunes:duration');let durSec=0;if(dt){const p=dt.split(':').map(Number);durSec=p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]}
+  const imgUrl=(it.match(/<itunes:image href="([^"]+)"/)||[])[1],audioUrl=(it.match(/<enclosure[^>]*url="([^"]+)"/)||[])[1];
+  let image,ogImage;
+  if(imgUrl){try{const dir=path.join(__dirname,'assets','img','ep');fs.mkdirSync(dir,{recursive:true});const tmp=path.join(dir,slug+'.src.jpg');fs.writeFileSync(tmp,Buffer.from(await(await fetch(imgUrl)).arrayBuffer()));
+   cp.execSync('ffmpeg -v error -y -i "'+tmp+'" -vf scale=900:-1 -quality 82 "'+path.join(dir,slug+'.webp')+'"');cp.execSync('ffmpeg -v error -y -i "'+tmp+'" -vf "scale=630:630,pad=1200:630:285:0:black" -q:v 4 "'+path.join(dir,slug+'-og.jpg')+'"');fs.unlinkSync(tmp);image='/assets/img/ep/'+slug+'.webp';ogImage='/assets/img/ep/'+slug+'-og.jpg'}catch(err){console.log('COVER-FEHLER',err.message)}}
+  let youtube;try{const h=await(await fetch('https://www.youtube.com/@sindhieralleverr%C3%BCckt/videos',{headers:{'accept-language':'de-DE','user-agent':'Mozilla/5.0'}})).text();const ids=[...new Set([...h.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g)].map(m=>m[1]))].slice(0,14);const hit=[];
+   for(const id of ids){try{const w=await(await fetch('https://www.youtube.com/watch?v='+id,{headers:{'accept-language':'de-DE','user-agent':'Mozilla/5.0'}})).text();const ls=+((w.match(/"lengthSeconds":"(\d+)"/)||[])[1]||0);if(durSec&&Math.abs(ls-durSec)<=2)hit.push(id)}catch(_){}}
+   if(hit.length===1)youtube='https://www.youtube.com/watch?v='+hit[0];else console.log('YOUTUBE: '+(hit.length?'mehrdeutig '+hit.join(','):'keine Zuordnung')+' (Link von Hand in content/episodes.json eintragen)')}catch(err){console.log('YOUTUBE-FEHLER',err.message)}
+  const prev=eps.find(x=>x.guid===guid);
+  Object.assign(rec,{durationSec:durSec||undefined,audioUrl,image:image||(prev&&prev.image),ogImage:ogImage||(prev&&prev.ogImage),youtube:youtube||(prev&&prev.youtube),themes:(prev&&prev.themes)||[]});
+  if(!rec.themes.length)console.log('HINWEIS: Themen der Folge (muster|beziehungen|gesellschaft) in content/episodes.json setzen');
   const e=eps.find(x=>x.guid===guid);if(e)Object.assign(e,rec);else eps.unshift(rec);
   console.log('FOLGE',title,'|',slug,'|',rec.spotify,'| Kapitel',chapters.length,'| Transkript',transcript?'ja':'NEIN');
  }

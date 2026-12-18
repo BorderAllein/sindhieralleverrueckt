@@ -10,6 +10,7 @@ const SHOW = { // zentral gepflegt: Podcast-Show (derselbe Feed wie Border Allei
   spotify: 'https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi',
   feed: 'https://anchor.fm/s/fe7025e8/podcast/rss',
   archiv: 'https://borderallein.de/podcast/',
+  youtube: 'https://www.youtube.com/@sindhieralleverr%C3%BCckt',
 };
 const idn = (d) => require('url').domainToASCII(d);
 const NETWORK = { // Domainliste, einmal zentral pflegen (Ziele einzeln geprüft)
@@ -31,6 +32,11 @@ const NETWORK = { // Domainliste, einmal zentral pflegen (Ziele einzeln geprüft
     ['TikTok', 'https://www.tiktok.com/@borderallein_official'],
   ],
 };
+const THEMES = [
+  { key: 'muster', name: 'Muster und Selbstführung', text: 'Warum wir immer wieder gleich reagieren, was wir festhalten und wie wir anfangen, uns selbst zu führen.' },
+  { key: 'beziehungen', name: 'Beziehungen und Nähe', text: 'Erwartungen, Grenzen, Verlust und Nähe: das, was zwischen Menschen wirklich entscheidet.' },
+  { key: 'gesellschaft', name: 'Regeln und Gesellschaft', text: 'Wer bestimmt, was normal ist? Gesetze, Erwartungen und Debatten und was sie mit Menschen machen.' },
+];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const episodes = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'episodes.json'), 'utf8'))
   .filter((e) => e.status === 'live' && e.date <= BUILD)
@@ -124,7 +130,7 @@ section.alt{background:var(--ink2);border-block:1px solid var(--line)}
 @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.cards{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:var(--yel)}
-.card .img{aspect-ratio:16/10;background:var(--card2);overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img{aspect-ratio:1/1;background:var(--card2);overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover}
 .card .meta{padding:1.3rem 1.4rem 1.6rem}.card .d{font:600 .78rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:.7rem}
 .card h3{font-size:1.45rem;margin-bottom:.6rem}.card p{margin:0;color:#d6d1c5;font-size:.98rem}
 .empty{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:clamp(1.6rem,4vw,3rem)}
@@ -206,6 +212,46 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .js .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.js .rev.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none;transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Podcast-Heimat */
+[hidden]{display:none!important}
+.sr{position:absolute;left:-9999px}
+.btn.sm{min-height:48px;padding:.7rem 1.2rem;font-size:.95rem}
+.drop{display:inline-flex;align-items:center;gap:.7rem;font:600 .82rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0 0 1.5rem;color:var(--chalk)}
+.drop i{width:.6rem;height:.6rem;border-radius:50%;background:var(--mag);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,79,165,.55)}70%{box-shadow:0 0 0 .8rem rgba(243,79,165,0)}100%{box-shadow:0 0 0 0 rgba(243,79,165,0)}}
+@media(prefers-reduced-motion:reduce){.drop i{animation:none}}
+@media(max-width:860px){.hero-cta{column-gap:1rem}.hero-cta .btn.sm{width:calc(50% - .5rem)}}
+.noimg{width:100%;height:100%;display:grid;place-items:center;background:var(--card2)}.noimg .qm{font-size:4rem}
+.feat{background:var(--ink2);border-block:1px solid var(--line)}
+.feat-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.8rem,5vw,4.5rem);align-items:center}
+.feat-cover{display:block;position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.feat-cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.feat-cover:hover img{transform:scale(1.03)}
+.feat-cover:after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--yel)}
+.feat .d{font:600 .85rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:1rem}
+.next{margin:1.8rem 0 0;color:var(--mute);font-size:1rem}.next b{color:var(--chalk)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem}
+.chip{display:inline-block;padding:.45rem .8rem;border:1.5px solid var(--line);font:600 .78rem/1 Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--chalk)}
+.chip:hover{border-color:var(--yel);color:var(--yel)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.theme{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--yel);padding:1.9rem 1.7rem 1.7rem;display:flex;flex-direction:column}
+.theme:nth-child(2){border-top-color:var(--mag)}.theme:nth-child(3){border-top-color:var(--chalk)}
+.theme h3{font-size:1.6rem;margin-bottom:.8rem}.theme p{margin:0 0 1.1rem;color:#dcd7cb}
+.theme ul{list-style:none;margin:0 0 1.1rem;padding:0}.theme li a{display:block;padding:.7rem 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}.theme li a:hover{color:var(--yel)}
+.theme .none{color:var(--mute);font-size:.95rem}.theme .tl{margin-top:auto;align-self:flex-start}
+@media(max-width:980px){.themes{grid-template-columns:1fr}.feat-g{grid-template-columns:1fr}.feat-cover{max-width:440px}}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;margin-top:2rem}
+.comm a,.comm button.tile{display:flex;flex-direction:column;gap:.5rem;text-align:left;background:var(--card);border:1px solid var(--line);padding:1.5rem;text-decoration:none;color:inherit;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.comm a:hover,.comm button.tile:hover{border-color:var(--yel);transform:translateY(-3px)}
+.comm b{font:700 1.25rem/1.1 Oswald,sans-serif;text-transform:uppercase}.comm span{color:var(--mute);font-size:.95rem}
+.ep-g{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:center}
+.ep-cover{aspect-ratio:1;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}.ep-cover img{width:100%;height:100%;object-fit:cover}
+.ept{font-size:clamp(2.2rem,5vw,4.2rem)}
+@media(max-width:760px){.ep-g{grid-template-columns:1fr}.ep-cover{max-width:340px}}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem}
+.chipb{font:600 .85rem/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:.8rem 1.1rem;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--chalk);cursor:pointer}
+.chipb[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink)}.chipb:hover{border-color:var(--yel)}
+input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--chalk);border:2px solid #57544b;padding:.9rem 1rem;font:inherit;min-height:52px}
 `;
 
 const NAV = [['Folgen', '/folgen/'], ['Über Sven', '/ueber/'], ['Gast werden', '/gast-werden/'], ['Kontakt', '/kontakt/']];
@@ -227,9 +273,9 @@ ${url === '/' ? '<meta name="msvalidate.01" content="118642E522EEAD3DF19BCEB3645
 <header class="top"><div class="wrap bar"><a class="logo" href="/" aria-label="Sind hier alle verrückt? – Startseite">${QMARK}<span>Sind hier alle<br>verrückt?</span></a>
 <nav class="main" aria-label="Hauptnavigation"><ul>${li(NAV, cur)}</ul></nav>
 <details class="burger"><summary>Menü</summary><ul>${li([['Start', '/']].concat(NAV), cur)}</ul></details></div></header>
-<main id="main">${body}</main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script>
+<main id="main">${body}</main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script><script>(function(){var b=document.querySelectorAll('[data-share]');if(!b.length)return;var ok=navigator.share||(navigator.clipboard&&navigator.clipboard.writeText);if(!ok)return;b.forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var d={title:x.dataset.title,url:x.dataset.url};if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard.writeText(d.url).then(function(){var o=x.innerHTML;x.textContent='Link kopiert';setTimeout(function(){x.innerHTML=o},2200)})}})})})();</script>
 <footer class="foot"><div class="wrap"><div class="fcols">
-<div><a class="logo" href="/">${QMARK}<span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven über Gesellschaft, Politik, Beziehungen und die Frage, wer bestimmt, was normal ist.</p></div>
+<div><a class="logo" href="/">${QMARK}<span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.</p></div>
 <div><h3>Weitere Portale</h3><ul>${ext(NETWORK.portale)}</ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="${SHOW.archiv}" rel="noopener">Frühere Folgen (Border Allein)</a></li>${ext(NETWORK.social)}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
@@ -242,55 +288,84 @@ function write(rel, html) {
   fs.writeFileSync(f, html);
 }
 
-const epCard = (e) => `<a class="card" href="/folgen/${e.slug}/"><div class="img">${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" width="640" height="400">` : ''}</div><div class="meta"><div class="d">${esc(e.dateLabel || e.date)}</div><h3>${esc(e.title)}</h3><p>${esc(e.intro || '')}</p></div></a>`;
+const fmtDur = (s) => `${Math.max(1, Math.round(s / 60))} Min.`;
+const isoDur = (s) => `PT${Math.floor(s / 3600) ? Math.floor(s / 3600) + 'H' : ''}${Math.floor((s % 3600) / 60)}M${s % 60 ? (s % 60) + 'S' : ''}`;
+const fmtDE = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
+const nextThu = (after) => { const d = new Date(after + 'T12:00:00Z'); do { d.setUTCDate(d.getUTCDate() + 1); } while (d.getUTCDay() !== 4 || d.toISOString().slice(0, 10) < BUILD); return d.toISOString().slice(0, 10); };
+const NEXT = episodes.length ? nextThu(episodes[0].date) : null;
+const themeOf = (e) => (e.themes || []).map((k) => THEMES.find((t) => t.key === k)).filter(Boolean);
+const chips = (e) => (themeOf(e).length ? `<div class="chips">${themeOf(e).map((t) => `<a class="chip" href="/folgen/?thema=${t.key}">${esc(t.name)}</a>`).join('')}</div>` : '');
+const epCard = (e) => `<a class="card" href="/folgen/${e.slug}/" data-themes="${(e.themes || []).join(' ')}"><div class="img">${e.image ? `<img src="${esc(e.image)}" alt="Cover der Folge ${esc(e.title)}" loading="lazy" width="450" height="450">` : `<div class="noimg">${QMARK}</div>`}</div><div class="meta"><div class="d">${esc(e.dateLabel || e.date)}${e.durationSec ? ' · ' + fmtDur(e.durationSec) : ''}</div><h3>${esc(e.title)}</h3><p>${esc(e.intro || '')}</p></div></a>`;
 const emptyState = `<div class="empty">${QMARK}<div><h3>Hier startet der Podcast mit der nächsten Folge.</h3><p>Neue Folgen erscheinen hier mit Einordnung und überprüfbaren Quellen und gleichzeitig bei Border Allein. Die bisherigen Folgen findest Du weiter dort.</p><a class="tl" href="${SHOW.archiv}" rel="noopener">Frühere Folgen bei Border Allein →</a></div></div>`;
 
 // ---------- Start
 const SF = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'streitfrage.json'), 'utf8'));
 const sfEp = SF.folgeSlug && episodes.find((e) => e.slug === SF.folgeSlug);
 const sfCta = sfEp ? `<a class="btn" href="/folgen/${sfEp.slug}/">Folge hören</a>` : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Jetzt reinhören</a>`;
-const heroBtn = episodes.length
-  ? `<a class="btn" href="/folgen/${episodes[0].slug}/">Aktuelle Folge hören</a><a class="tl" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a>`
-  : `<a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast auf Spotify folgen</a><a class="tl" href="/gast-werden/">Gast werden</a>`;
+const cur = episodes[0];
+const heroBtn = `<a class="btn" href="${cur ? '/folgen/' + cur.slug + '/' : SHOW.spotify}"${cur ? '' : ' rel="noopener" target="_blank"'}>${cur ? 'Aktuelle Folge hören' : 'Podcast auf Spotify folgen'}</a><a class="btn ghost sm" href="${SHOW.spotify}" rel="noopener" target="_blank">Spotify</a><a class="btn ghost sm" href="${SHOW.youtube}" rel="noopener" target="_blank">YouTube</a>`;
+const featured = cur ? `<section id="aktuell" class="feat"><div class="wrap"><p class="eyebrow rev">Aktuelle Folge</p><div class="feat-g">
+<a class="feat-cover rev" href="/folgen/${cur.slug}/" aria-label="Zur Folge: ${esc(cur.title)}">${cur.image ? `<img src="${esc(cur.image)}" alt="Cover der Folge ${esc(cur.title)}" width="900" height="900">` : ''}</a>
+<div class="rev"><div class="d">${esc(cur.dateLabel || cur.date)}${cur.durationSec ? ' · ' + fmtDur(cur.durationSec) : ''}</div>${chips(cur)}<h2 class="h2">${esc(cur.title)}</h2><p class="sub" style="margin-bottom:1.6rem">${esc(cur.intro || '')}</p>
+<div class="hero-cta">${cur.spotify ? `<a class="btn" href="${esc(cur.spotify)}" rel="noopener" target="_blank">Auf Spotify hören</a>` : ''}${cur.youtube ? `<a class="btn ghost" href="${esc(cur.youtube)}" rel="noopener" target="_blank">Auf YouTube ansehen</a>` : ''}<a class="tl" href="/folgen/${cur.slug}/">Zur Folge mit Quellen</a></div>
+<p class="next">Nächste Folge: <b>${esc(fmtDE(NEXT))}, 18 Uhr</b></p></div></div></div></section>` : `<section id="folgen"><div class="wrap"><p class="eyebrow">Folgen</p><h2 class="h2">Neu im Gespräch</h2>${emptyState}</div></section>`;
+const older = episodes.slice(1, 4);
+const olderSec = older.length ? `<section id="folgen"><div class="wrap"><p class="eyebrow rev">Davor erschienen</p><h2 class="h2 rev">Neu im Gespräch</h2><div class="cards">${older.map(epCard).join('')}</div><p style="margin-top:2rem"><a class="tl" href="/folgen/">Alle Folgen →</a></p></div></section>` : '';
+const themeTiles = THEMES.map((t) => { const list = episodes.filter((e) => (e.themes || []).includes(t.key)); return `<div class="theme rev"><h3>${esc(t.name)}</h3><p>${esc(t.text)}</p>${list.length ? `<ul>${list.slice(0, 3).map((e) => `<li><a href="/folgen/${e.slug}/">${esc(e.title)}</a></li>`).join('')}</ul>` : `<p class="none">Die erste Folge zu diesem Thema folgt.</p>`}<a class="tl" href="/folgen/${list.length ? '?thema=' + t.key : ''}">${list.length ? 'Alle Folgen zum Thema' : 'Alle Folgen'}</a></div>`; }).join('');
+const DESC_HOME = 'Warum denken, fühlen und handeln wir so, wie wir es tun? Der Podcast mit Sven (Border Allein) über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.';
 write('index.html', layout({
-  title: 'Sind hier alle verrückt? Der Podcast mit Sven', desc: 'Wer bestimmt eigentlich, was normal ist? Politik, Gesellschaft und die Fragen, die uns persönlich treffen. Podcast mit Sven.', url: '/',
-  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/', inLanguage: 'de', sameAs: [SHOW.spotify, SHOW.archiv], author: { '@type': 'Person', name: 'Sven', url: SITE + '/ueber/' }, description: 'Deutschsprachiger Podcast über Gesellschaft, Politik, Beziehungen und Selbstführung.', webFeed: SHOW.feed },
+  title: 'Sind hier alle verrückt? Der Podcast mit Sven (Border Allein)', desc: DESC_HOME, url: '/',
+  ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', '@id': SITE + '/#podcast', name: 'Sind hier alle verrückt?', alternateName: 'Der Podcast mit Sven (Border Allein)', url: SITE + '/', inLanguage: 'de', image: SITE + '/assets/img/og.png', sameAs: [SHOW.spotify, SHOW.youtube, SHOW.archiv], author: { '@type': 'Person', name: 'Sven', url: SITE + '/ueber/' }, publisher: { '@type': 'Organization', name: 'BA Entertainment' }, description: DESC_HOME, webFeed: SHOW.feed },
   body: `<div class="hero"><div class="hero-photo"><picture><source media="(max-width:860px)" srcset="/assets/img/sven-hero-mobil.webp" width="640" height="681"><img src="/assets/img/sven-hero.webp" alt="Sven blickt mit verschränkten Armen direkt in die Kamera" width="940" height="1000" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
-<p class="lead2">Der Podcast mit Sven (Border Allein) über Politik, Gesellschaft und persönliche Grenzen.</p>
-<p class="txt">Ich sage, wie ich es sehe. Und wenn du es anders siehst, fängt das Gespräch erst an.</p>
+<p class="lead2">Warum denken, fühlen und handeln wir so, wie wir es tun? Und was passiert, wenn wir das scheinbar Normale hinterfragen?</p>
+<p class="txt">Der Podcast mit Sven (Border Allein) über Muster, Beziehungen und die Regeln, nach denen wir leben. Haltung, kein Lärm.</p>
+<p class="drop"><i aria-hidden="true"></i>Jeden Donnerstag um 18 Uhr</p>
 <div class="hero-cta">${heroBtn}</div></div></div></div>
-<section class="dispute"><div class="wrap"><span class="lab">Die Streitfrage</span><h2>${SF.frage.replace(SF.key,'<em>'+SF.key+'</em>')}</h2>
+${featured}
+${olderSec}
+<section id="themen"><div class="wrap"><p class="eyebrow rev">Themenwelten</p><h2 class="h2 rev">Worüber wir reden</h2><p class="sub rev">Drei Bereiche, ein Maßstab: Was ich sage, steht auf der Folgenseite nachprüfbar da.</p><div class="themes">${themeTiles}</div></div></section>
+<section class="dispute"><div class="wrap"><span class="lab">Die Streitfrage</span><h2>${SF.frage.replace(SF.key, '<em>' + SF.key + '</em>')}</h2>
 <div class="hero-cta">${sfCta}<a class="tl" href="${SHOW.archiv}" rel="noopener">Border-Allein-Archiv</a></div>
 <p class="small2">Du willst widersprechen? <a class="txtlink" href="/gast-werden/">Gast werden</a></p></div></section>
-<section id="folgen"><div class="wrap"><p class="eyebrow rev">Folgen</p><h2 class="h2 rev">Neu im Gespräch</h2>
-${episodes.length ? `<div class="cards">${episodes.slice(0, 3).map(epCard).join('')}</div><p style="margin-top:2rem"><a class="tl" href="/folgen/">Alle Folgen →</a></p>` : emptyState}</div></section>
-<section class="alt"><div class="wrap"><p class="eyebrow rev">Worum es hier geht</p><h2 class="h2 rev">Haltung, kein Lärm</h2><p class="sub rev">Tagesaktuelle Debatten, dauerhafte menschliche Konflikte, persönliche Erfahrungen und kontroverse Gespräche. Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich.</p>
-<div class="stagger"><div class="rev"><span class="no">01</span><h3>Gesellschaft &amp; Politik</h3><p>Was gilt als vernünftig, was als zu viel? Wer setzt Regeln, und wem nützen sie?</p></div><div class="rev"><span class="no">02</span><h3>Beziehungen &amp; Nähe</h3><p>Erwartungen, Grenzen, Konflikte: das, was zwischen Menschen wirklich entscheidet.</p></div><div class="rev"><span class="no">03</span><h3>Selbstführung</h3><p>Entscheidungen treffen, ohne sich selbst zu verlieren. Auch dann, wenn alle anderes erwarten.</p></div></div>
-<div class="rules"><div><b>Belegt</b>Zahlen und Tatsachen mit Quelle und Datum unter jeder Folge.</div><div><b>Gekennzeichnet</b>Erlebtes und Meinung sind erkennbar als solche benannt.</div><div><b>Korrigiert</b>Fehler werden mit Datum auf der Folgenseite richtiggestellt.</div></div></div></section>
-<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448" loading="lazy"></div><div><p class="eyebrow">Über Sven</p><h2 class="h2">Diese Geschichte gehört zu mir.</h2>
-<p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen. Und wo wir anfangen können, sie zu hinterfragen.</p>
+<section><div class="wrap about"><div class="pic"><img src="/assets/img/sven-portrait.jpg" alt="Sven, Porträt" width="1086" height="1448" loading="lazy"></div><div><p class="eyebrow">Über Sven</p><h2 class="h2">Ich habe mehr zu sagen.</h2>
+<p>Mit „Border Allein“ habe ich offen über mein Leben mit Borderline gesprochen. Dieser Name hat mir jahrelang geholfen. Heute fühlt er sich zu eng an. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen, und wo wir anfangen können, sie zu hinterfragen.</p>
 <p><a class="tl" href="/ueber/">Mehr über Sven</a> &nbsp;·&nbsp; <a class="tl" href="https://borderallein.de/" rel="noopener">Border Allein</a> &nbsp;·&nbsp; <a class="tl" href="https://cogether.de/" rel="noopener">CoGether</a></p></div></div></section>
+<section class="alt"><div class="wrap"><p class="eyebrow rev">Redaktion</p><h2 class="h2 rev">Haltung, kein Lärm</h2><p class="sub rev">Ich sage klar, wo ich stehe. Wer widerspricht, bekommt Raum. Die Redaktion bleibt überparteilich und hält sich an drei Regeln.</p>
+<div class="rules"><div><b>Belegt</b>Zahlen und Tatsachen mit Quelle und Datum unter jeder Folge.</div><div><b>Gekennzeichnet</b>Erlebtes und Meinung sind erkennbar als solche benannt.</div><div><b>Korrigiert</b>Fehler werden mit Datum auf der Folgenseite richtiggestellt.</div></div></div></section>
+<section id="community"><div class="wrap"><p class="eyebrow rev">Bleib dran</p><h2 class="h2 rev">Hör mit, widersprich, bring etwas mit.</h2>
+<div class="comm rev"><a href="${SHOW.spotify}" rel="noopener" target="_blank"><b>Auf Spotify folgen</b><span>Keine Folge verpassen.</span></a><a href="${SHOW.youtube}" rel="noopener" target="_blank"><b>Auf YouTube abonnieren</b><span>Die Folgen zum Ansehen.</span></a><a href="https://cogether.de/newsletter/" rel="noopener" target="_blank"><b>Newsletter</b><span>Kommt von CoGether, einem eigenen Angebot. Die Anmeldung läuft dort.</span></a><a href="mailto:info@cogether.de?subject=Frage%20oder%20These%20f%C3%BCr%20den%20Podcast"><b>Frage oder These</b><span>Schick sie uns per E-Mail. Sie kann in eine Folge einfließen.</span></a><button class="tile" type="button" data-share data-title="Sind hier alle verrückt? Der Podcast mit Sven" data-url="${SITE}/" hidden><b>Podcast teilen</b><span>Schick ihn weiter an jemanden, der ihn hören sollte.</span></button></div></div></section>
 <div class="band"><div class="wrap"><div><h2>Du willst mit mir reden?</h2><p>Dann bring eine These mit. Schreib mir, worüber wir reden sollten und warum jetzt.</p></div><a class="btn" href="/gast-werden/">Gast werden</a></div></div>`,
 }));
 
 // ---------- Folgen
+const themeCounts = THEMES.map((t) => [t, episodes.filter((e) => (e.themes || []).includes(t.key)).length]).filter(([, n]) => n > 0);
+const filterJs = `<script>(function(){var f=document.getElementById('filters'),l=document.getElementById('list');if(!f||!l)return;f.hidden=false;var q=document.getElementById('q');if(q)q.hidden=false;var cur='all';var m=location.search.match(/thema=([a-z]+)/);if(m&&f.querySelector('[data-f="'+m[1]+'"]'))cur=m[1];
+function ap(){var n=0,t=q?q.value.toLowerCase():'';l.querySelectorAll('.card').forEach(function(c){var ok=(cur==='all'||(' '+c.dataset.themes+' ').indexOf(' '+cur+' ')>-1)&&(!t||c.textContent.toLowerCase().indexOf(t)>-1);c.hidden=!ok;if(ok)n++});document.getElementById('none').hidden=n>0;f.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===cur))})}
+f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.dataset.f;ap()});if(q)q.addEventListener('input',ap);ap()})();</script>`;
 write('folgen/index.html', layout({
-  title: 'Folgen | Sind hier alle verrückt?', desc: 'Alle neuen Folgen von „Sind hier alle verrückt?“ mit Einordnung und Quellen. Frühere Folgen bei Border Allein.', url: '/folgen/', cur: '/folgen/',
-  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Folgen</p><h1>Die Gespräche</h1><p>Neue Folgen ab dem Neustart, die neueste zuerst. Mit Einordnung, Quellen und, wo freigegeben, Kapiteln und Transkript.</p></div></div>
-<section><div class="wrap">${episodes.length ? `<div class="cards">${episodes.map(epCard).join('')}</div><p style="margin-top:2.4rem"><a class="tl" href="${SHOW.archiv}" rel="noopener">Frühere Folgen bei Border Allein →</a></p>` : emptyState}</div></section>`,
+  title: 'Folgen | Sind hier alle verrückt? Der Podcast mit Sven', desc: 'Alle Folgen von „Sind hier alle verrückt?“ mit Einordnung, Quellen und Kapiteln. Neue Folge jeden Donnerstag um 18 Uhr. Frühere Folgen bei Border Allein.', url: '/folgen/', cur: '/folgen/',
+  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Folgen</p><h1>Die Gespräche</h1><p>Jeden Donnerstag um 18 Uhr eine neue Folge. Neueste zuerst, mit Einordnung, Quellen und, wo freigegeben, Kapiteln und Transkript.</p><div class="hero-cta" style="margin-top:1.6rem"><a class="btn sm" href="${SHOW.spotify}" rel="noopener" target="_blank">Auf Spotify folgen</a><a class="btn ghost sm" href="${SHOW.youtube}" rel="noopener" target="_blank">YouTube</a><a class="tl" href="${SHOW.feed}" rel="noopener">RSS-Feed</a></div></div></div>
+<section><div class="wrap">${episodes.length ? `<div class="filters" id="filters" role="group" aria-label="Nach Thema filtern" hidden><button class="chipb" type="button" data-f="all" aria-pressed="true">Alle (${episodes.length})</button>${themeCounts.map(([t, n]) => `<button class="chipb" type="button" data-f="${t.key}" aria-pressed="false">${esc(t.name)} (${n})</button>`).join('')}</div>${episodes.length >= 10 ? '<label class="sr" for="q">Folgen durchsuchen</label><input id="q" type="search" placeholder="Folgen durchsuchen" hidden style="margin-bottom:1.6rem">' : ''}<div class="cards" id="list">${episodes.map(epCard).join('')}</div><p id="none" class="small2" hidden>Zu diesem Thema gibt es noch keine Folge.</p><p style="margin-top:2.4rem"><a class="tl" href="${SHOW.archiv}" rel="noopener">Frühere Folgen bei Border Allein →</a></p>` : emptyState}</div></section>${filterJs}`,
 }));
 
 // ---------- Folgenseiten
 for (const e of episodes) {
   const src = (e.sources || []).map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.text)}</a>` : esc(s.text)}${s.date ? ` <span style="color:var(--mute)">(Stand ${esc(s.date)})</span>` : ''}</li>`).join('');
   const corr = (e.corrections || []).map((c) => `<li><b>${esc(c.date)}:</b> ${esc(c.text)}</li>`).join('');
+  const shared = (x) => (x.themes || []).filter((k) => (e.themes || []).includes(k)).length;
+  const rel = episodes.filter((x) => x.slug !== e.slug).sort((a, b) => shared(b) - shared(a) || b.date.localeCompare(a.date)).slice(0, 3);
+  const url = `${SITE}/folgen/${e.slug}/`;
+  const ld = { '@context': 'https://schema.org', '@type': 'PodcastEpisode', '@id': url + '#episode', name: e.title, description: e.intro || e.title, datePublished: e.date, url, inLanguage: 'de', partOfSeries: { '@type': 'PodcastSeries', '@id': SITE + '/#podcast', name: 'Sind hier alle verrückt?', url: SITE + '/' }, author: { '@type': 'Person', name: 'Sven', url: SITE + '/ueber/' }, sameAs: [e.spotify, e.youtube].filter(Boolean) };
+  if (e.image) ld.image = SITE + (e.ogImage || e.image);
+  if (e.durationSec) { ld.duration = isoDur(e.durationSec); ld.timeRequired = ld.duration; }
+  if (e.audioUrl) ld.associatedMedia = { '@type': 'AudioObject', contentUrl: e.audioUrl, encodingFormat: 'audio/mpeg', ...(e.durationSec ? { duration: isoDur(e.durationSec) } : {}) };
+  if ((e.chapters || []).length) ld.hasPart = e.chapters.map((c) => ({ '@type': 'Clip', name: c }));
   write(`folgen/${e.slug}/index.html`, layout({
-    title: `${e.title} | Sind hier alle verrückt?`, desc: e.intro || e.title, url: `/folgen/${e.slug}/`, cur: '/folgen/', ogImage: e.image ? SITE + e.image : undefined,
-    ld: { '@context': 'https://schema.org', '@type': 'PodcastEpisode', name: e.title, datePublished: e.date, url: `${SITE}/folgen/${e.slug}/`, description: e.intro || '', partOfSeries: { '@type': 'PodcastSeries', name: 'Sind hier alle verrückt?', url: SITE + '/' } },
-    body: `<div class="wrap ep-h"><div class="d">${esc(e.dateLabel || e.date)}</div><h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.6rem)">${esc(e.title)}</h1><p class="sub" style="margin-top:1rem">${esc(e.intro || '')}</p>
-<div class="hero-cta">${e.spotify ? `<a class="btn" href="${esc(e.spotify)}" rel="noopener" target="_blank">Auf Spotify hören</a>` : ''}${e.youtube ? `<a class="btn ghost" href="${esc(e.youtube)}" rel="noopener" target="_blank">Auf YouTube ansehen</a>` : ''}<a class="tl" href="${esc(e.borderAllein || SHOW.archiv)}" rel="noopener">Auch bei Border Allein</a></div></div>
-<section style="padding-top:1rem"><div class="wrap"><div class="prose">${e.spotifyId ? `<div class="ep-player" data-id="${esc(e.spotifyId)}" style="margin:0 0 2.2rem"><button class="btn ghost" type="button">Folge hier abspielen</button><p style="color:var(--mute);font-size:.9rem;margin-top:.6rem">Mit Klick lädst Du den Player von Spotify. Dabei werden Daten an Spotify übertragen.</p></div><script>(function(){var p=document.querySelector('.ep-player');if(!p)return;p.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://open.spotify.com/embed/episode/'+p.getAttribute('data-id')+'?utm_source=generator';f.width='100%';f.height='232';f.style.border='0';f.style.borderRadius='12px';f.title='Spotify-Player';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';p.innerHTML='';p.appendChild(f)})})();</script>` : ''}${e.body || ''}${(e.chapters || []).length ? `<h2>Kapitel</h2><ul>${e.chapters.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${src ? `<h2>Quellen</h2><ol class="sources">${src}</ol>` : ''}${corr ? `<h2>Korrekturen</h2><ul>${corr}</ul>` : ''}${e.transcript ? `<details><summary class="tl" style="cursor:pointer">Transkript der Folge lesen</summary><p style="color:var(--mute);font-size:.9rem">Automatisch erstellt und leicht bereinigt. Kleine Hörfehler sind möglich.</p>${e.transcript}</details>` : ''}</div></div></section>`,
+    title: `${e.title} | Sind hier alle verrückt?`, desc: e.intro || e.title, url: `/folgen/${e.slug}/`, cur: '/folgen/', ogImage: e.image ? SITE + (e.ogImage || e.image) : undefined, ld,
+    body: `<div class="wrap ep-h"><div class="ep-g">${e.image ? `<div class="ep-cover"><img src="${esc(e.image)}" alt="Cover der Folge ${esc(e.title)}" width="900" height="900" fetchpriority="high"></div>` : ''}<div><div class="d">${esc(e.dateLabel || e.date)}${e.durationSec ? ' · ' + fmtDur(e.durationSec) : ''}</div>${chips(e)}<h1 class="h2 ept">${esc(e.title)}</h1><p class="sub" style="margin-top:1rem">${esc(e.intro || '')}</p>
+<div class="hero-cta">${e.spotify ? `<a class="btn" href="${esc(e.spotify)}" rel="noopener" target="_blank">Auf Spotify hören</a>` : ''}${e.youtube ? `<a class="btn ghost" href="${esc(e.youtube)}" rel="noopener" target="_blank">Auf YouTube ansehen</a>` : ''}<button class="btn ghost" type="button" data-share data-title="${esc(e.title)} | Sind hier alle verrückt?" data-url="${esc(url)}" hidden>Folge teilen</button><a class="tl" href="${esc(e.borderAllein || SHOW.archiv)}" rel="noopener">Auch bei Border Allein</a></div></div></div></div>
+<section style="padding-top:1rem"><div class="wrap"><div class="prose">${e.spotifyId ? `<div class="ep-player" data-id="${esc(e.spotifyId)}" style="margin:0 0 2.2rem"><button class="btn ghost" type="button">Folge hier abspielen</button><p style="color:var(--mute);font-size:.9rem;margin-top:.6rem">Mit Klick lädst Du den Player von Spotify. Dabei werden Daten an Spotify übertragen.</p></div><script>(function(){var p=document.querySelector('.ep-player');if(!p)return;p.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://open.spotify.com/embed/episode/'+p.getAttribute('data-id')+'?utm_source=generator';f.width='100%';f.height='232';f.style.border='0';f.style.borderRadius='12px';f.title='Spotify-Player';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';p.innerHTML='';p.appendChild(f)})})();</script>` : ''}${e.body || ''}${(e.chapters || []).length ? `<h2>Kapitel</h2><ul>${e.chapters.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}${src ? `<h2>Quellen</h2><ol class="sources">${src}</ol>` : `<h2>Quellen und Einordnung</h2><div class="note">Für diese Folge liegen derzeit keine Quellenangaben vor. Erlebtes und Meinungen sind Svens persönliche Sicht und als solche zu verstehen. Fehlt ein Beleg oder stimmt etwas nicht? <a href="/kontakt/">Schreib uns.</a> Korrekturen erscheinen hier mit Datum.</div>`}${corr ? `<h2>Korrekturen</h2><ul>${corr}</ul>` : ''}${e.transcript ? `<details><summary class="tl" style="cursor:pointer">Transkript der Folge lesen</summary><p style="color:var(--mute);font-size:.9rem">Automatisch erstellt und leicht bereinigt. Kleine Hörfehler sind möglich.</p>${e.transcript}</details>` : ''}</div></div></section>${rel.length ? `<section class="alt"><div class="wrap"><h2 class="h2">Weitere Folgen</h2><div class="cards">${rel.map(epCard).join('')}</div><p style="margin-top:2rem"><a class="tl" href="/folgen/">Alle Folgen →</a></p></div></section>` : ''}`,
   }));
 }
 
@@ -371,10 +446,10 @@ write('404.html', layout({ title: 'Seite nicht gefunden | Sind hier alle verrüc
 
 // ---------- Technik
 const urls = ['/', '/folgen/', '/ueber/', '/gast-werden/', '/kontakt/', '/impressum/', '/datenschutz/'].concat(episodes.map((e) => `/folgen/${e.slug}/`));
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${BUILD}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => { const ep = episodes.find((e) => u === `/folgen/${e.slug}/`); return `<url><loc>${SITE}${u}</loc><lastmod>${ep ? ep.date : BUILD}</lastmod></url>`; }).join('\n')}\n</urlset>\n`);
 write('robots.txt', `# Oeffentliche Inhalte sind fuer Suche und KI-Suche erreichbar. Bewerbungsdaten liegen nicht auf dieser Domain.\n# Suche/Zitat (laut offizieller Doku, Stand 12.12.2026): Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, Claude-SearchBot\n# Nutzerausgeloeste Abrufe: ChatGPT-User, Perplexity-User, Claude-User\n# Training/Kontroll-Token: GPTBot, Google-Extended, ClaudeBot -> aktuell erlaubt (bestehende Freigabe zur Datennutzung)\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('CNAME', 'sindhieralleverrueckt.de\n');
 write('favicon.svg', FAV);
 write('.nojekyll', '');
-write('llms.txt', `# Sind hier alle verrückt?\nPodcast von Sven über Gesellschaft, Politik, Beziehungen und Selbstführung. ${SITE}\nFolgen: ${SITE}/folgen/\nFrühere Folgen: ${SHOW.archiv}\n`);
+write('llms.txt', ['# Sind hier alle verrückt?','','> Deutschsprachiger Podcast von Sven (Border Allein) über Muster und Selbstführung, Beziehungen und die Regeln, nach denen wir leben. Neue Folge jeden Donnerstag um 18 Uhr. Eigenständige Podcast-Marke, getrennt von CoGether.','','## Hören und Ansehen','- Spotify: '+SHOW.spotify,'- YouTube: '+SHOW.youtube,'- RSS-Feed: '+SHOW.feed,'- Frühere Folgen (Border Allein): '+SHOW.archiv,'','## Folgen',...episodes.map((e)=>'- ['+e.title+']('+SITE+'/folgen/'+e.slug+'/): '+(e.intro||'')+' ('+e.date+(e.durationSec?', '+fmtDur(e.durationSec):'')+')'),'','## Seiten','- [Alle Folgen]('+SITE+'/folgen/)','- [Über Sven]('+SITE+'/ueber/)','- [Gast werden]('+SITE+'/gast-werden/)','- [Kontakt und Korrekturen]('+SITE+'/kontakt/)','','## Redaktionelle Standards','Belegt: Tatsachenaussagen mit Quelle und Datum unter jeder Folge. Gekennzeichnet: Erlebtes und Meinung sind als solche benannt. Korrigiert: Korrekturen erscheinen mit Datum auf der Folgenseite.','','Stand: '+BUILD,''].join('\n'));
 console.log('gebaut:', urls.length, 'Seiten,', episodes.length, 'Folgen');

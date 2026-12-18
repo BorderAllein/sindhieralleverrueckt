@@ -90,7 +90,7 @@ section.alt{background:var(--ink2);border-block:1px solid var(--line)}
 @media(max-width:980px){.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.cards{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:var(--yel)}
-.card .img{aspect-ratio:16/10;background:var(--card2);overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img{aspect-ratio:1/1;background:var(--card2);overflow:hidden}.card .img img{width:100%;height:100%;object-fit:cover}
 .card .meta{padding:1.3rem 1.4rem 1.6rem}.card .d{font:600 .78rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:.7rem}
 .card h3{font-size:1.45rem;margin-bottom:.6rem}.card p{margin:0;color:#d6d1c5;font-size:.98rem}
 .empty{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:clamp(1.6rem,4vw,3rem)}
@@ -172,6 +172,46 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .js .rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.js .rev.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rev{opacity:1;transform:none;transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Podcast-Heimat */
+[hidden]{display:none!important}
+.sr{position:absolute;left:-9999px}
+.btn.sm{min-height:48px;padding:.7rem 1.2rem;font-size:.95rem}
+.drop{display:inline-flex;align-items:center;gap:.7rem;font:600 .82rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0 0 1.5rem;color:var(--chalk)}
+.drop i{width:.6rem;height:.6rem;border-radius:50%;background:var(--mag);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,79,165,.55)}70%{box-shadow:0 0 0 .8rem rgba(243,79,165,0)}100%{box-shadow:0 0 0 0 rgba(243,79,165,0)}}
+@media(prefers-reduced-motion:reduce){.drop i{animation:none}}
+@media(max-width:860px){.hero-cta{column-gap:1rem}.hero-cta .btn.sm{width:calc(50% - .5rem)}}
+.noimg{width:100%;height:100%;display:grid;place-items:center;background:var(--card2)}.noimg .qm{font-size:4rem}
+.feat{background:var(--ink2);border-block:1px solid var(--line)}
+.feat-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.8rem,5vw,4.5rem);align-items:center}
+.feat-cover{display:block;position:relative;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.feat-cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.feat-cover:hover img{transform:scale(1.03)}
+.feat-cover:after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--yel)}
+.feat .d{font:600 .85rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:1rem}
+.next{margin:1.8rem 0 0;color:var(--mute);font-size:1rem}.next b{color:var(--chalk)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.1rem}
+.chip{display:inline-block;padding:.45rem .8rem;border:1.5px solid var(--line);font:600 .78rem/1 Inter;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--chalk)}
+.chip:hover{border-color:var(--yel);color:var(--yel)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.theme{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--yel);padding:1.9rem 1.7rem 1.7rem;display:flex;flex-direction:column}
+.theme:nth-child(2){border-top-color:var(--mag)}.theme:nth-child(3){border-top-color:var(--chalk)}
+.theme h3{font-size:1.6rem;margin-bottom:.8rem}.theme p{margin:0 0 1.1rem;color:#dcd7cb}
+.theme ul{list-style:none;margin:0 0 1.1rem;padding:0}.theme li a{display:block;padding:.7rem 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}.theme li a:hover{color:var(--yel)}
+.theme .none{color:var(--mute);font-size:.95rem}.theme .tl{margin-top:auto;align-self:flex-start}
+@media(max-width:980px){.themes{grid-template-columns:1fr}.feat-g{grid-template-columns:1fr}.feat-cover{max-width:440px}}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;margin-top:2rem}
+.comm a,.comm button.tile{display:flex;flex-direction:column;gap:.5rem;text-align:left;background:var(--card);border:1px solid var(--line);padding:1.5rem;text-decoration:none;color:inherit;font:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
+.comm a:hover,.comm button.tile:hover{border-color:var(--yel);transform:translateY(-3px)}
+.comm b{font:700 1.25rem/1.1 Oswald,sans-serif;text-transform:uppercase}.comm span{color:var(--mute);font-size:.95rem}
+.ep-g{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:center}
+.ep-cover{aspect-ratio:1;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}.ep-cover img{width:100%;height:100%;object-fit:cover}
+.ept{font-size:clamp(2.2rem,5vw,4.2rem)}
+@media(max-width:760px){.ep-g{grid-template-columns:1fr}.ep-cover{max-width:340px}}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem}
+.chipb{font:600 .85rem/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:.8rem 1.1rem;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--chalk);cursor:pointer}
+.chipb[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink)}.chipb:hover{border-color:var(--yel)}
+input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--chalk);border:2px solid #57544b;padding:.9rem 1rem;font:inherit;min-height:52px}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://sindhieralleverrueckt.de/ueber/","mainEntity":{"@type":"Person","name":"Sven","url":"https://sindhieralleverrueckt.de/ueber/","sameAs":["https://borderallein.de/","https://www.instagram.com/borderallein_official/","https://www.tiktok.com/@borderallein_official"]}}</script></head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top"><div class="wrap bar"><a class="logo" href="/" aria-label="Sind hier alle verrückt? – Startseite"><svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg><span>Sind hier alle<br>verrückt?</span></a>
@@ -183,8 +223,9 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 <h2>Meine Haltung</h2><p>Ich sage klar, wo ich stehe. Die Redaktion bleibt überparteilich: Wer widerspricht, bekommt Raum. Aussagen über andere, Zahlen und Tatsachen müssen belastbar sein und stehen mit Quellen unter jeder Folge. Erlebtes und Meinung kennzeichne ich als solche.</p>
 <h2>Border Allein und CoGether</h2><p>Der Podcast ist aus <a href="https://borderallein.de/" rel="noopener">Border Allein</a> gewachsen. Die frühere Folgen bleiben dort erreichbar, neue Folgen erscheinen hier und zeitgleich bei Border Allein. Wenn Du ein persönliches Anliegen hast, findest Du Begleitung bei <a href="https://cogether.de/coaching/" rel="noopener">CoGether</a>. Das ist ein eigenes Angebot, getrennt vom Podcast.</p>
 <p><a class="btn" href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Podcast folgen</a></p></div></div></section></main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script>
+<script>(function(){var b=document.querySelectorAll('[data-share]');if(!b.length)return;var ok=navigator.share||(navigator.clipboard&&navigator.clipboard.writeText);if(!ok)return;b.forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var d={title:x.dataset.title,url:x.dataset.url};if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard.writeText(d.url).then(function(){var o=x.innerHTML;x.textContent='Link kopiert';setTimeout(function(){x.innerHTML=o},2200)})}})})})();</script>
 <footer class="foot"><div class="wrap"><div class="fcols">
-<div><a class="logo" href="/"><svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg><span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven über Gesellschaft, Politik, Beziehungen und die Frage, wer bestimmt, was normal ist.</p></div>
+<div><a class="logo" href="/"><svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg><span>Sind hier alle<br>verrückt?</span></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.</p></div>
 <div><h3>Weitere Portale</h3><ul><li><a href="https://borderallein.de/" rel="noopener" target="_blank">Border Allein</a></li><li><a href="https://cogether.de/" rel="noopener" target="_blank">CoGether</a></li><li><a href="https://cogether-software.de/" rel="noopener" target="_blank">CoGether Software</a></li><li><a href="https://business.cogether.de/" rel="noopener" target="_blank">CoGether für Organisationen</a></li><li><a href="https://selbstfokus.de/" rel="noopener" target="_blank">Selbstfokus</a></li><li><a href="https://adhsbegleitung.de/" rel="noopener" target="_blank">ADHS Begleitung</a></li><li><a href="https://xn--borderlinefralle-tzb.de/" rel="noopener" target="_blank">Borderline für alle</a></li><li><a href="https://zieleumsetzen.de/" rel="noopener" target="_blank">Ziele umsetzen</a></li><li><a href="https://gedankenkotze.de/" rel="noopener" target="_blank">Podcast Gedankenkotze</a></li></ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="https://borderallein.de/podcast/" rel="noopener">Frühere Folgen (Border Allein)</a></li><li><a href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Spotify</a></li><li><a href="https://www.youtube.com/@sindhieralleverr%C3%BCckt" rel="noopener" target="_blank">YouTube</a></li><li><a href="https://www.instagram.com/borderallein_official" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.tiktok.com/@borderallein_official" rel="noopener" target="_blank">TikTok</a></li></ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
