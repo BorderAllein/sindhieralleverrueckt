@@ -4,6 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = __dirname;
 const SITE = 'https://sindhieralleverrueckt.de';
+const ACC = (process.env.ACCENT || '#FFDB19').toLowerCase(); // Akzentfarbe: Standard Gelb; Variante per ACCENT=#ec3e1f
+const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const ACC_H = mix(ACC, '#ffffff', 0.22), ACC_D = mix(ACC, '#141311', 0.88);
 const BUILD = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const FORM_ENDPOINT = 'https://cogether.de/wp-json/cogether/v1/sv01-gast';
 const SHOW = { // zentral gepflegt: Podcast-Show (derselbe Feed wie Border Allein)
@@ -43,13 +46,13 @@ const episodes = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'episodes
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const QMARK = '<svg class="qm" viewBox="0 0 64 96" aria-hidden="true"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="currentColor"/><rect x="21" y="76" width="16" height="16" fill="currentColor"/></svg>';
-const FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#141311"/><g transform="translate(18 6) scale(.46)"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="#FFDB19"/><rect x="21" y="76" width="16" height="16" fill="#FFDB19"/></g></svg>';
+const FAV = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#141311"/><g transform="translate(18 6) scale(.46)"><path d="M8 30C8 12 20 4 33 4c14 0 25 8 25 22 0 11-6 16-14 21-6 4-9 7-9 15v4H21v-6c0-11 5-16 13-21 5-3 8-6 8-12 0-6-4-9-9-9-7 0-11 4-11 11H8z" fill="${ACC}"/><rect x="21" y="76" width="16" height="16" fill="${ACC}"/></g></svg>`;
 
 const CSS = `
 @font-face{font-family:Oswald;src:url(/assets/fonts/oswald-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Oswald;src:url(/assets/fonts/oswald-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/fonts/inter-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--ink:#141311;--ink2:#1c1b18;--card:#24231f;--card2:#2d2c27;--chalk:#F4F0E7;--mute:#b9b4a8;--yel:#FFDB19;--mag:#F34FA5;--line:#3a3832;--max:1180px}
+:root{--ink:#141311;--ink2:#1c1b18;--card:#24231f;--card2:#2d2c27;--chalk:#F4F0E7;--mute:#b9b4a8;--yel:${ACC};--mag:#F34FA5;--line:#3a3832;--max:1180px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--chalk);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit}
@@ -78,7 +81,7 @@ details.burger li a{display:block;padding:.95rem 1rem;text-decoration:none;font-
 details.burger li a:hover{background:var(--card2)}}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:56px;padding:.9rem 1.7rem;font:700 1rem/1.1 Inter,sans-serif;letter-spacing:.02em;text-decoration:none;border:2px solid var(--yel);background:var(--yel);color:var(--ink);cursor:pointer;transition:transform .15s,background .15s,color .15s}
-.btn:hover{background:#ffe85a;border-color:#ffe85a;transform:translateY(-2px)}
+.btn:hover{background:${ACC_H};border-color:${ACC_H};transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--chalk);border-color:var(--chalk)}
 .btn.ghost:hover{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
 .btn[disabled]{opacity:.6;cursor:progress;transform:none}
@@ -173,7 +176,7 @@ input:focus,textarea:focus{outline:3px solid var(--yel);outline-offset:2px;borde
 .chk{display:flex;gap:.9rem;align-items:flex-start}.chk input{width:24px;height:24px;margin-top:.2rem;accent-color:var(--yel);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .status{margin-top:1.4rem;padding:1.2rem 1.4rem;border:2px solid var(--line);display:none}
-.status.ok{display:block;border-color:var(--yel);background:#2a2710}.status.bad{display:block;border-color:#ff7a6b;background:#2b1815}
+.status.ok{display:block;border-color:var(--yel);background:${ACC_D}}.status.bad{display:block;border-color:#ff7a6b;background:#2b1815}
 .formcard{background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,4vw,2.6rem)}
 /* Folge */
 .ep-h{padding:clamp(2.6rem,6vw,4.4rem) 0 2rem}.ep-h .d{color:var(--yel);font:600 .85rem/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
