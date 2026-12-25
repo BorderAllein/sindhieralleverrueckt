@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path'),cp=require('child_process');
 const arg=(n,d)=>((process.argv.find(a=>a.startsWith('--'+n+'='))||'').slice(n.length+3))||d;
 const date=arg('date','2026-12-17');
 const srts=process.argv.filter(a=>a.startsWith('--srt=')).map(a=>a.slice(6).split('='));
-const known={'Wann fängst du an, dein eigenes Leben zu leben?':'4ssQgHep4EZyf60uYefseN','Nochmal Adios? Ni mucho menos mis amigos':'7dOSYODc1vV9ldyXlm1Ee4'}; // Creator-Folgen-IDs = Spotify-IDs, Stand 17.12.
+const known={'Einsam an Weihnachten – obwohl alle da sind?':'22TbBTVOlBj73Qgk8CzhhH','Wann fängst du an, dein eigenes Leben zu leben?':'4ssQgHep4EZyf60uYefseN','Nochmal Adios? Ni mucho menos mis amigos':'7dOSYODc1vV9ldyXlm1Ee4'}; // Creator-Folgen-IDs = Spotify-IDs, Stand 17.12.
 const cfg=JSON.parse(fs.readFileSync(path.join(__dirname,'content','config.json'),'utf8'));
 const epF=path.join(__dirname,'content','episodes.json');const eps=JSON.parse(fs.readFileSync(epF,'utf8'));
 const tag=(x,t)=>{const m=x.match(new RegExp('<'+t+'[^>]*>([\\s\\S]*?)</'+t+'>'));return m?m[1].replace(/^<!\[CDATA\[|\]\]>$/g,'').trim():''};
