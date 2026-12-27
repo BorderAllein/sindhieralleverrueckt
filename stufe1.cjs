@@ -27,7 +27,7 @@ const MOMENTE = [
     angie: ['Ich freue mich, wenn ich den anderen auch glücklich machen darf.'],
     sven: ['Dein Glück hängt nicht an mir und umgekehrt.', 'Ich bin nicht auf der Welt, um dich glücklich zu machen.'],
     daraus: 'Wir sind uns näher, als es klingt: Jeder sorgt zuerst für sich. Und dann darf man sich freuen, wenn es dem anderen mit einem gut geht.' },
-  { slug: 'eisschuessel', foto: '/assets/img/hosts-hero.webp', pos: '50% 30%', hook: 'Kurz vor Mitternacht fehlt in der Spülmaschine genau ein Teil.', name: 'Die Eisschüssel', clip: null,
+  { slug: 'eisschuessel', foto: '/assets/img/hosts-hero.webp', pos: '50% 30%', hook: 'Kurz vor Mitternacht fehlt in der Spülmaschine genau ein Teil.', name: 'Die Eisschüssel', clip: ['eisschuessel', 'Die Eisschüssel', 'Angie erzählt, was kurz vor Mitternacht passiert ist'],
     frage: 'Warum streiten Paare über Kleinigkeiten?', thema: 'beziehungen',
     titel: 'Streit um Kleinigkeiten: die Eisschüssel',
     desc: 'Kurz vor Mitternacht, eine Schüssel Eis und eine Spülmaschine. Sven und Angie erzählen denselben Abend verschieden.',
