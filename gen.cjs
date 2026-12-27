@@ -263,6 +263,7 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--chalk);border:2px solid #57544b;padding:.9rem 1rem;font:inherit;min-height:52px}
 `;
 
+const PERS = require('./pers.cjs');
 const NAV = [['Folgen', '/folgen/'], ['Über uns', '/ueber/'], ['Gast werden', '/gast-werden/'], ['Kontakt', '/kontakt/']];
 const li = (items, cur) => items.map(([t, h]) => `<li><a href="${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
 const ext = (items) => items.map(([t, h]) => `<li><a href="${h}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
@@ -325,7 +326,7 @@ const DESC_HOME = 'Warum denken, fühlen und handeln wir so, wie wir es tun? Der
 write('index.html', layout({
   title: 'Sind hier alle verrückt? Der Podcast mit Sven und Angie', desc: DESC_HOME, url: '/',
   ld: { '@context': 'https://schema.org', '@type': 'PodcastSeries', '@id': SITE + '/#podcast', name: 'Sind hier alle verrückt?', alternateName: 'Der Podcast mit Sven und Angie', url: SITE + '/', inLanguage: 'de', image: SITE + '/assets/img/og-sven-angie.png', sameAs: [SHOW.spotify, SHOW.youtube, SHOW.archiv], author: [{ '@type': 'Person', name: 'Sven', url: SITE + '/ueber/' }, { '@type': 'Person', name: 'Angie', url: SITE + '/ueber/' }], publisher: { '@type': 'Organization', name: 'BA Entertainment' }, description: DESC_HOME, webFeed: SHOW.feed },
-  body: `<div class="hero"><div class="hero-photo"><picture><img src="/assets/img/hosts-hero.webp" alt="Angie und Sven an ihren Podcast-Mikrofonen" width="1100" height="666" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
+  body: `${PERS.css}<div class="hero"><div class="hero-photo"><picture><img src="/assets/img/hosts-hero.webp" alt="Angie und Sven an ihren Podcast-Mikrofonen" width="1100" height="666" fetchpriority="high"></picture><span class="oq o3" aria-hidden="true">?</span><span class="oq o2" aria-hidden="true">?</span><span class="oq o1" aria-hidden="true">?</span></div>
 <div class="wrap"><div class="hero-copy"><h1 class="wm disp" aria-label="Sind hier alle verrückt?"><span class="l1">Sind hier alle</span><span class="l2">Verrückt<span class="q">?</span></span></h1>
 <p class="lead2">Warum denken, fühlen und handeln wir so, wie wir es tun? Und was passiert, wenn wir das scheinbar Normale hinterfragen?</p>
 <p class="txt">Der Podcast mit Sven und Angie über Muster, Beziehungen und die Regeln, nach denen wir leben. Haltung, kein Lärm.</p>
@@ -333,15 +334,17 @@ write('index.html', layout({
 ${cur ? `<a class="nowp" href="/folgen/${cur.slug}/"><span>Neu</span>${esc(cur.title)}</a>` : ''}<div class="hero-cta">${heroBtn}</div></div></div></div>
 ${featured}
 ${olderSec}
+${PERS.clips}
+${PERS.paare}
+${PERS.kolumne}
 <section id="themen"><div class="wrap"><p class="eyebrow rev">Themenwelten</p><h2 class="h2 rev">Worüber wir reden</h2><p class="sub rev">Drei Bereiche, ein Maßstab: Was wir sagen, steht auf der Folgenseite nachprüfbar da.</p><div class="themes">${themeTiles}</div></div></section>
 <section class="dispute"><div class="wrap"><span class="lab">Die Streitfrage</span><h2>${SF.frage.replace(SF.key, '<em>' + SF.key + '</em>')}</h2>
 <div class="hero-cta">${sfCta}<a class="tl" href="${SHOW.archiv}" rel="noopener">Border-Allein-Archiv</a></div>
 <p class="small2">Du willst widersprechen? <a class="txtlink" href="/gast-werden/">Gast werden</a></p></div></section>
-<section><div class="wrap about"><div class="pic duo"><img src="/assets/img/cover-sven-angie.webp" alt="Cover: Sind hier alle verrückt? mit Sven und Angie" width="900" height="900" loading="lazy"></div><div><p class="eyebrow">Über uns</p><h2 class="h2">Jetzt zu zweit.</h2>
-<p>Sven hat den Podcast aus „Border Allein“ weiterentwickelt. Seit Kurzem sitzt Angie fest mit am Mikrofon. Zwei Menschen, zwei Wahrnehmungen: Wir reden über Muster, Beziehungen und die Regeln, nach denen wir leben, und wir sind uns dabei längst nicht immer einig.</p>
-<p><a class="tl" href="/ueber/">Mehr über uns</a> &nbsp;·&nbsp; <a class="tl" href="https://borderallein.de/" rel="noopener">Border Allein</a> &nbsp;·&nbsp; <a class="tl" href="https://cogether.de/" rel="noopener">CoGether</a></p></div></div></section>
+${PERS.wirTeaser}
 <section class="alt"><div class="wrap"><p class="eyebrow rev">Redaktion</p><h2 class="h2 rev">Haltung, kein Lärm</h2><p class="sub rev">Wir sagen klar, wo wir stehen. Wer widerspricht, bekommt Raum. Die Redaktion bleibt überparteilich und hält sich an drei Regeln.</p>
 <div class="rules"><div><b>Belegt</b>Zahlen und Tatsachen mit Quelle und Datum unter jeder Folge.</div><div><b>Gekennzeichnet</b>Erlebtes und Meinung sind erkennbar als solche benannt.</div><div><b>Korrigiert</b>Fehler werden mit Datum auf der Folgenseite richtiggestellt.</div></div></div></section>
+${PERS.anderswo}
 <section id="community"><div class="wrap"><p class="eyebrow rev">Bleib dran</p><h2 class="h2 rev">Hör mit, widersprich, bring etwas mit.</h2>
 <div class="comm rev"><a href="${SHOW.spotify}" rel="noopener" target="_blank"><b>Auf Spotify folgen</b><span>Keine Folge verpassen.</span></a><a href="${SHOW.youtube}" rel="noopener" target="_blank"><b>Auf YouTube abonnieren</b><span>Die Folgen zum Ansehen.</span></a><a href="https://cogether.de/newsletter/" rel="noopener" target="_blank"><b>Newsletter</b><span>Kommt von CoGether, einem eigenen Angebot. Die Anmeldung läuft dort.</span></a><a href="mailto:info@cogether.de?subject=Frage%20oder%20These%20f%C3%BCr%20den%20Podcast"><b>Frage oder These</b><span>Schick sie uns per E-Mail. Sie kann in eine Folge einfließen.</span></a><button class="tile" type="button" data-share data-title="Sind hier alle verrückt? Der Podcast mit Sven und Angie" data-url="${SITE}/" hidden><b>Podcast teilen</b><span>Schick ihn weiter an jemanden, der ihn hören sollte.</span></button></div></div></section>
 <div class="band"><div class="wrap"><div><h2>Du willst mit uns reden?</h2><p>Dann bring eine These mit. Schreib uns, worüber wir reden sollten und warum jetzt.</p></div><a class="btn" href="/gast-werden/">Gast werden</a></div></div>`,
@@ -382,13 +385,7 @@ for (const e of episodes) {
 // ---------- Über
 write('ueber/index.html', layout({
   title: 'Über uns: Sven und Angie | Sind hier alle verrückt?', ld: { '@context': 'https://schema.org', '@type': 'AboutPage', url: SITE + '/ueber/', mainEntity: [{ '@type': 'Person', name: 'Sven', url: SITE + '/ueber/', sameAs: ['https://borderallein.de/', 'https://www.instagram.com/borderallein_official/', 'https://www.tiktok.com/@borderallein_official'] }, { '@type': 'Person', name: 'Angie', url: SITE + '/ueber/', sameAs: ['https://gedankenkotze.de/'] }] }, desc: 'Sven und Angie, die beiden Stimmen von „Sind hier alle verrückt?“: wer sie sind und wie sie miteinander reden.', url: '/ueber/', cur: '/ueber/',
-  body: `<div class="page-h"><div class="wrap"><p class="eyebrow">Über uns</p><h1>Zwei Menschen, <span class="mg">zwei</span> Wahrnehmungen.</h1></div></div>
-<section><div class="wrap about"><div class="pic duo"><img src="/assets/img/cover-sven-angie.webp" alt="Cover: Sind hier alle verrückt? mit Sven und Angie" width="900" height="900"></div><div class="prose">
-<h2>Sven</h2><p>Mit Border Allein habe ich über psychische Krisen, Beziehungen und Selbstführung gesprochen. Diese Geschichte gehört zu mir. Jetzt nehme ich sie mit in größere Debatten. Mich interessiert, was Entscheidungen, Regeln und Erwartungen mit Menschen machen.</p>
-<h2>Angie</h2><p>Angie kennst Du vielleicht aus ihrem eigenen Podcast <a href="https://gedankenkotze.de/" rel="noopener">Gedankenkotze</a>. Bei CoGether ist sie Wegbegleiterin und Mentorin. Hier sitzt sie jetzt fest mit am Mikrofon, fragt nach und hält dagegen.</p>
-<h2>Unsere Haltung</h2><p>Wir sagen klar, wo wir stehen, auch wenn wir es verschieden sehen. Die Redaktion bleibt überparteilich: Wer widerspricht, bekommt Raum. Aussagen über andere, Zahlen und Tatsachen müssen belastbar sein und stehen mit Quellen unter jeder Folge. Erlebtes und Meinung kennzeichnen wir als solche.</p>
-<h2>Border Allein und CoGether</h2><p>Der Podcast ist aus <a href="https://borderallein.de/" rel="noopener">Border Allein</a> gewachsen. Die früheren Folgen bleiben dort erreichbar, neue Folgen erscheinen hier und zeitgleich bei Border Allein. Wenn Du ein persönliches Anliegen hast, findest Du Begleitung bei <a href="https://cogether.de/coaching/" rel="noopener">CoGether</a>. Das ist ein eigenes Angebot, getrennt vom Podcast.</p>
-<p><a class="btn" href="${SHOW.spotify}" rel="noopener" target="_blank">Podcast folgen</a></p></div></div></section>`,
+  body: PERS.ueber(SHOW.spotify),
 }));
 
 // ---------- Gast werden
