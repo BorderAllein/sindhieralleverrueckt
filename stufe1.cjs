@@ -70,8 +70,6 @@ const css = `<style>
 @media(max-width:700px){.stimmen,.mlist{grid-template-columns:1fr}.mk a{min-height:380px}}
 </style>`;
 
-const crisis = '<p class="note">Was wir erzählen, ist unser eigenes Erleben und ersetzt keine Therapie. Wenn es Dir gerade schlecht geht, erreichst Du die TelefonSeelsorge kostenfrei unter 0800 111 0 111.</p>';
-
 function crumbs(SITE, list) {
   return { '@type': 'BreadcrumbList', itemListElement: list.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) };
 }
@@ -136,7 +134,7 @@ function hier(start, esc) {
 <section class="alt"><div class="wrap"><p class="eyebrow">Wir zwei</p><h2 class="h2">Was Dich bei uns erwartet</h2>
 <div class="gem"><div><h3>Zwei Wahrnehmungen</h3><p>Derselbe Morgen, derselbe Abend, zwei Erlebnisse. Beides darf nebeneinander stehen, ohne dass einer gewinnen muss.</p></div>
 <div><h3>Echter Alltag</h3><p>Ordnung, Ruhe, Glück und eine Eisschüssel im Schlafzimmer. Was nach Kleinkram klingt, ist oft das eigentliche Thema.</p></div>
-<div><h3>Klare Kennzeichnung</h3><p>Erlebtes und Meinung sagen wir als solche. Tatsachen belegen wir mit Quellen. Ein Ersatz für Therapie sind wir nicht.</p></div></div>
+<div><h3>Klare Kennzeichnung</h3><p>Erlebtes und Meinung sagen wir als solche. Tatsachen belegen wir mit Quellen.</p></div></div>
 <p style="margin-top:1.8rem"><a class="tl" href="/ueber/">Unsere ganze Geschichte →</a></p></div></section>
 <section id="einstieg"><div class="wrap"><h2 class="h2">Drei Folgen zum Einstieg</h2><div class="mlist">${start.map((e) => `<a href="/folgen/${e.slug}/"><b>${esc(e.title)}</b><span>${esc((e.intro || '').slice(0, 140))}</span></a>`).join('')}</div></div></section>
 <section class="alt"><div class="wrap"><h2 class="h2">Lieber erst ein kurzer Moment?</h2>${mList()}</div></section>`;
@@ -160,7 +158,7 @@ function pages({ layout, write, esc, SITE, episodes }) {
 <section style="padding-top:1rem"><div class="wrap" style="max-width:900px"><div class="stimmen"><div class="stimme a"><h2>Angie sagt</h2>${q(m.angie)}</div><div class="stimme"><h2>Sven sagt</h2>${q(m.sven)}</div></div>
 <div class="prose"><h2>Was wir daraus machen</h2><p>${m.daraus}</p>
 ${m.clip ? `<div class="mclip"><video controls playsinline preload="none" poster="/assets/clips/${m.clip[0]}.jpg" aria-label="${m.clip[1]}: ${m.clip[2]}"><source src="/assets/clips/${m.clip[0]}.mp4" type="video/mp4"></video><p>${m.clip[2]}</p></div>` : ''}
-<p>${src ? `Aus der Folge <a href="/folgen/${src.slug}/">${esc(src.title)}</a>` : 'Aus unserer ersten gemeinsamen Folge, sie erscheint am 31. Dezember um 18 Uhr.'}</p>${crisis}</div></div></section>
+<p>${src ? `Aus der Folge <a href="/folgen/${src.slug}/">${esc(src.title)}</a>` : 'Aus unserer ersten gemeinsamen Folge, sie erscheint am 31. Dezember um 18 Uhr.'}</p></div></div></section>
 <section class="alt"><div class="wrap"><h2 class="h2">Weitere Momente</h2>${mList(m.slug)}</div></section>`,
     }));
   }
