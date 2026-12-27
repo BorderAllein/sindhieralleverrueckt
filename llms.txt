@@ -1,6 +1,6 @@
 # Sind hier alle verrückt?
 
-> Deutschsprachiger Podcast von Sven (Border Allein) über Muster und Selbstführung, Beziehungen und die Regeln, nach denen wir leben. Neue Folge jeden Donnerstag um 18 Uhr. Eigenständige Podcast-Marke, getrennt von CoGether.
+> Deutschsprachiger Podcast von Sven und Angie über Muster und Selbstführung, Beziehungen und die Regeln, nach denen wir leben. Neue Folge jeden Donnerstag um 18 Uhr. Eigenständige Podcast-Marke, getrennt von CoGether.
 
 ## Hören und Ansehen
 - Spotify: https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi
@@ -15,11 +15,11 @@
 
 ## Seiten
 - [Alle Folgen](https://sindhieralleverrueckt.de/folgen/)
-- [Über Sven](https://sindhieralleverrueckt.de/ueber/)
+- [Über uns](https://sindhieralleverrueckt.de/ueber/)
 - [Gast werden](https://sindhieralleverrueckt.de/gast-werden/)
 - [Kontakt und Korrekturen](https://sindhieralleverrueckt.de/kontakt/)
 
 ## Redaktionelle Standards
 Belegt: Tatsachenaussagen mit Quelle und Datum unter jeder Folge. Gekennzeichnet: Erlebtes und Meinung sind als solche benannt. Korrigiert: Korrekturen erscheinen mit Datum auf der Folgenseite.
 
-Stand: 2026-12-25
+Stand: 2026-12-27
