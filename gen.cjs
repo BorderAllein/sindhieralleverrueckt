@@ -264,6 +264,7 @@ input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--
 `;
 
 const PERS = require('./pers.cjs');
+const FX = require('./fx.cjs');
 const S1 = require('./stufe1.cjs');
 const NAV = [['Hier anfangen', '/hier-anfangen/'], ['Folgen', '/folgen/'], ['Sie sagt, er sagt', '/sie-sagt-er-sagt/'], ['Über uns', '/ueber/'], ['Gast werden', '/gast-werden/']];
 const li = (items, cur) => items.map(([t, h]) => `<li><a href="${h}"${cur === h ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
@@ -279,12 +280,12 @@ ${url === '/' ? '<meta name="msvalidate.01" content="118642E522EEAD3DF19BCEB3645
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sind hier alle verrückt?"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${img}"><meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
-<style>${CSS}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}</head><body>
+<style>${CSS}${FX.css}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}</head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top"><div class="wrap bar"><a class="logo" href="/" aria-label="Sind hier alle verrückt? – Startseite"><img class="wmk" src="/assets/img/wortmarke.webp" alt="Sind hier alle verrückt?" width="305" height="120"></a>
 <nav class="main" aria-label="Hauptnavigation"><ul>${li(NAV, cur)}</ul></nav>
 <details class="burger"><summary>Menü</summary><ul>${li([['Start', '/']].concat(NAV), cur)}</ul></details></div></header>
-<main id="main">${body}</main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script><script>(function(){var b=document.querySelectorAll('[data-share]');if(!b.length)return;var ok=navigator.share||(navigator.clipboard&&navigator.clipboard.writeText);if(!ok)return;b.forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var d={title:x.dataset.title,url:x.dataset.url};if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard.writeText(d.url).then(function(){var o=x.innerHTML;x.textContent='Link kopiert';setTimeout(function(){x.innerHTML=o},2200)})}})})})();</script>
+<main id="main">${body}</main>${FX.js}<script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script><script>(function(){var b=document.querySelectorAll('[data-share]');if(!b.length)return;var ok=navigator.share||(navigator.clipboard&&navigator.clipboard.writeText);if(!ok)return;b.forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var d={title:x.dataset.title,url:x.dataset.url};if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard.writeText(d.url).then(function(){var o=x.innerHTML;x.textContent='Link kopiert';setTimeout(function(){x.innerHTML=o},2200)})}})})})();</script>
 <footer class="foot"><div class="wrap"><div class="fcols">
 <div><a class="logo" href="/"><img class="wmk" src="/assets/img/wortmarke.webp" alt="Sind hier alle verrückt?" width="305" height="120"></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven und Angie über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.</p></div>
 <div><h3>Weitere Portale</h3><ul>${ext(NETWORK.portale)}</ul></div>
@@ -336,7 +337,7 @@ ${cur ? `<a class="nowp" href="/folgen/${cur.slug}/"><span>Neu</span>${esc(cur.t
 ${featured}
 ${olderSec}
 ${PERS.clips}
-${PERS.paare.replace('</div></div></section>', '</div><p style="margin-top:2rem"><a class="tl" href="/sie-sagt-er-sagt/">Alle Momente lesen →</a></p></div></section>')}
+${PERS.paare.replace('</div></div></section>', '</div><p style="margin-top:2rem"><a class="btn" href="/sie-sagt-er-sagt/">Die vier Momente aufdecken →</a></p></div></section>')}
 ${PERS.kolumne}
 <section id="themen"><div class="wrap"><p class="eyebrow rev">Themenwelten</p><h2 class="h2 rev">Worüber wir reden</h2><p class="sub rev">Drei Bereiche, ein Maßstab: Was wir sagen, steht auf der Folgenseite nachprüfbar da.</p><div class="themes">${themeTiles}</div></div></section>
 <section class="dispute"><div class="wrap"><span class="lab">Die Streitfrage</span><h2>${SF.frage.replace(SF.key, '<em>' + SF.key + '</em>')}</h2>

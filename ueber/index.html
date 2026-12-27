@@ -218,6 +218,26 @@ footer.foot{background:#0e0d0c;border-top:4px solid var(--yel);padding:3.2rem 0 
 .chipb{font:600 .85rem/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:.8rem 1.1rem;min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--chalk);cursor:pointer}
 .chipb[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:var(--ink)}.chipb:hover{border-color:var(--yel)}
 input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--chalk);border:2px solid #57544b;padding:.9rem 1rem;font:inherit;min-height:52px}
+
+main section{overflow-x:clip}
+.fxp{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--mag),var(--yel));transform-origin:0 50%;transform:scaleX(0);z-index:200;pointer-events:none}
+.tick{overflow:hidden;border-bottom:1px solid var(--line);background:var(--yel);color:var(--ink);padding:.7rem 0;white-space:nowrap}
+.tick>div{display:inline-flex;animation:tick 38s linear infinite}.tick:hover>div{animation-play-state:paused}
+.tick span{font:700 1.15rem/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:0 1.4rem}.tick span:after{content:"?";margin-left:2.8rem;color:#a3155e}
+@keyframes tick{to{transform:translateX(-50%)}}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:1.1rem;margin-left:.6rem;vertical-align:middle}.eq b{width:4px;height:100%;background:var(--mag);transform-origin:50% 100%;animation:eq 1s ease-in-out infinite alternate}
+.eq b:nth-child(2){animation-delay:-.6s;background:var(--yel)}.eq b:nth-child(3){animation-delay:-.25s}.eq b:nth-child(4){animation-delay:-.8s;background:var(--yel)}.eq b:nth-child(5){animation-delay:-.4s}
+@keyframes eq{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+.hero-photo img,.hh-photo img{animation:kb 18s ease-in-out infinite alternate;transform-origin:65% 30%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.mlist a,.gem>div,.paar,.stimme,.comm a{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,opacity .7s}
+.js .mlist a.rev.in:hover,.js .gem>div.rev.in:hover,.js .paar.rev.in:hover,.js .stimme.rev.in:hover,.js .comm a.rev.in:hover{transform:translateY(-7px);box-shadow:0 18px 36px rgba(0,0,0,.45)}
+.col figure img,.gal figure img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.col figure:hover img{transform:scale(1.07)}
+.js .col figure.rev{transform:translate(-60px,20px) rotate(-3deg);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .col figure.rev:nth-child(2){transform:translate(60px,40px) rotate(3deg);transition-delay:.2s}
+.js .col figure.rev.in{transform:none}
+.js .stimmen .stimme.rev{transform:translateX(-50px)}.js .stimmen .stimme.rev+.stimme.rev{transform:translateX(50px)}.js .stimmen .stimme.rev.in{transform:none}
+@media(prefers-reduced-motion:reduce){.tick>div,.eq b,.hero-photo img,.hh-photo img{animation:none!important}.fxp{display:none}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","url":"https://sindhieralleverrueckt.de/ueber/","mainEntity":[{"@type":"Person","name":"Sven","url":"https://sindhieralleverrueckt.de/ueber/","sameAs":["https://borderallein.de/","https://www.instagram.com/borderallein_official/","https://www.tiktok.com/@borderallein_official"]},{"@type":"Person","name":"Angie","url":"https://sindhieralleverrueckt.de/ueber/","sameAs":["https://gedankenkotze.de/"]}]}</script></head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="top"><div class="wrap bar"><a class="logo" href="/" aria-label="Sind hier alle verrückt? – Startseite"><img class="wmk" src="/assets/img/wortmarke.webp" alt="Sind hier alle verrückt?" width="305" height="120"></a>
@@ -248,7 +268,14 @@ input[type=search]{width:100%;max-width:26rem;background:var(--ink);color:var(--
 <h2>Warum wir das erzählen</h2><p>Weil viele glauben, bei allen anderen laufe es glatt. Tut es nicht. Und weil ein Gespräch, in dem zwei Wahrnehmungen nebeneinander stehen dürfen, mehr hilft als jeder kluge Spruch. ADHS, Borderline, Nähe, Grenzen, Alltag: Wir reden aus eigenem Erleben und kennzeichnen es als solches. Wir sind kein Ersatz für Therapie.</p>
 <h2>Unsere Haltung</h2><p>Wir sagen klar, wo wir stehen, auch wenn wir es verschieden sehen. Die Redaktion bleibt überparteilich: Wer widerspricht, bekommt Raum. Aussagen über andere, Zahlen und Tatsachen müssen belastbar sein und stehen mit Quellen unter jeder Folge. Erlebtes und Meinung kennzeichnen wir als solche.</p>
 <h2>Border Allein und CoGether</h2><p>Der Podcast ist aus <a href="https://borderallein.de/" rel="noopener">Border Allein</a> gewachsen. Die früheren Folgen bleiben dort erreichbar, neue Folgen erscheinen hier und zeitgleich bei Border Allein. Wenn Du ein persönliches Anliegen hast, findest Du Begleitung bei <a href="https://cogether.de/coaching/" rel="noopener">CoGether</a>. Das ist ein eigenes Angebot, getrennt vom Podcast.</p>
-<p><a class="btn" href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Podcast folgen</a></p></div></div></section></main><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script>
+<p><a class="btn" href="https://open.spotify.com/show/7gD3SMHN2wPgTtEMyp7XQi" rel="noopener" target="_blank">Podcast folgen</a></p></div></div></section></main><script>(function(){var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var h=document.querySelector('.hero,.hh');if(h){var t=['Muster','Beziehungen','Ruhe','Ordnung','Glück','Loslassen','Grenzen','Nähe'].map(function(w){return '<span>'+w+'</span>'}).join('');var k=document.createElement('div');k.className='tick';k.setAttribute('aria-hidden','true');k.innerHTML='<div>'+t+t+'</div>';h.after(k)}
+document.querySelectorAll('.drop').forEach(function(n){n.insertAdjacentHTML('beforeend','<span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>')});
+if(still)return;
+var p=document.createElement('div');p.className='fxp';p.setAttribute('aria-hidden','true');document.body.appendChild(p);
+function s(){var m=document.documentElement.scrollHeight-innerHeight;p.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}addEventListener('scroll',s,{passive:true});s();
+document.querySelectorAll('main section .h2,main section .mlist a,main section .mk>a,main section .gem>div,main section .stimme,main section .col figure,main section .cards>*,main section .kurz,main section .wer>div:not(.col)').forEach(function(n){if(!n.classList.contains('rev')){n.classList.add('rev');var i=[].indexOf.call(n.parentNode.children,n);if(i>0&&i<6&&!n.matches('figure,.h2'))n.style.transitionDelay=(i*.08)+'s'}});
+})();</script><script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rev').forEach(function(n){io.observe(n)})})();</script>
 <script>(function(){var b=document.querySelectorAll('[data-share]');if(!b.length)return;var ok=navigator.share||(navigator.clipboard&&navigator.clipboard.writeText);if(!ok)return;b.forEach(function(x){x.hidden=false;x.addEventListener('click',function(){var d={title:x.dataset.title,url:x.dataset.url};if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard.writeText(d.url).then(function(){var o=x.innerHTML;x.textContent='Link kopiert';setTimeout(function(){x.innerHTML=o},2200)})}})})})();</script>
 <footer class="foot"><div class="wrap"><div class="fcols">
 <div><a class="logo" href="/"><img class="wmk" src="/assets/img/wortmarke.webp" alt="Sind hier alle verrückt?" width="305" height="120"></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven und Angie über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.</p></div>
