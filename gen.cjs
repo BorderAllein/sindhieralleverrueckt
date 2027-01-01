@@ -290,7 +290,7 @@ ${url === '/' ? '<meta name="msvalidate.01" content="118642E522EEAD3DF19BCEB3645
 <div><a class="logo" href="/"><img class="wmk" src="/assets/img/wortmarke.webp" alt="Sind hier alle verrückt?" width="305" height="120"></a><p style="color:#b9b4a8;max-width:22rem;margin-top:1rem">Der Podcast mit Sven und Angie über Muster, Beziehungen und die Regeln, nach denen wir leben. Jeden Donnerstag um 18 Uhr.</p></div>
 <div><h3>Weitere Portale</h3><ul>${ext(NETWORK.portale)}</ul></div>
 <div><h3>Podcast &amp; Social</h3><ul><li><a href="/folgen/">Folgen</a></li><li><a href="${SHOW.archiv}" rel="noopener">Frühere Folgen (Border Allein)</a></li>${ext(NETWORK.social)}</ul></div>
-<div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
+<div><h3>Rechtliches</h3><ul><li><a href="/gast-werden/">Gast werden</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="https://verlag.cogether.de/">Co;Gether Verlag</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div></div>
 <p class="fine">Meinung und Erlebtes sind als solche gekennzeichnet, Tatsachenaussagen mit Quellen belegt. © ${BUILD.slice(0, 4)} BA Entertainment</p></div></footer></body></html>`;
 }
 
